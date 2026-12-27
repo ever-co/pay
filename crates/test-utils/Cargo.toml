@@ -1,0 +1,16 @@
+[package]
+name = "ever-pay-test-utils"
+description = "Ever Pay T0: deterministic time-and-id provider and builders for tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+ever-pay-core = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,39 @@
+[package]
+name = "ever-pay-action"
+description = "Ever Pay T5: the one action layer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+ever-pay-core = { workspace = true }
+ever-pay-db = { workspace = true }
+ever-pay-ledger = { workspace = true }
+ever-pay-engine = { workspace = true }
+ever-pay-auth = { workspace = true }
+ever-pay-realtime = { workspace = true }
+ever-pay-plugin-host = { workspace = true }
+ever-pay-rail-api = { workspace = true }
+ever-pay-policy-api = { workspace = true }
+ever-pay-pipe-api = { workspace = true }
+ever-pay-notify-api = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+ulid = { workspace = true }
+time = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }
+rand = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true

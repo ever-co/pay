@@ -1,0 +1,29 @@
+{
+  "id": "evt_1QchargeFailed0001",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1794060000,
+  "data": {
+    "object": {
+      "id": "py_3QbankWindow0002",
+      "object": "charge",
+      "amount": 96000,
+      "amount_captured": 96000,
+      "captured": true,
+      "currency": "usd",
+      "failure_code": "debit_not_authorized",
+      "failure_message": "The customer notified their bank that this payment was unauthorized.",
+      "livemode": false,
+      "outcome": { "network_status": "declined_by_network", "reason": null, "type": "issuer_declined" },
+      "paid": false,
+      "payment_intent": "pi_3QbankWindow0002",
+      "payment_method_details": { "type": "us_bank_account", "us_bank_account": { "last4": "6789" } },
+      "status": "failed"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "charge.failed"
+}

@@ -1,0 +1,110 @@
+{
+  "compliance_notes": [
+    {
+      "flags_required": [],
+      "setting": "funding_shape",
+      "text": "The payee is the merchant on their own Stripe account. The payer's saved card or bank account is charged on the payee's account for the seconds worked; Ever's fee is taken as an application fee. Ever holds no money: it instructs charges and possesses no funds.",
+      "value": "stripe_direct"
+    },
+    {
+      "flags_required": [],
+      "setting": "holding_level",
+      "text": "Level 0: every balance is a party's own account at the holder. Ever never holds money on this setting.",
+      "value": "party"
+    },
+    {
+      "flags_required": [],
+      "setting": "funding_modes",
+      "text": "Cards: a block of time is authorized on the payer's card before it runs, and only the time worked is captured at the block's end; the rest of the authorization is released. A failed authorization pauses the flow at once.",
+      "value": "reserve"
+    },
+    {
+      "flags_required": [],
+      "setting": "funding_modes",
+      "text": "Bank debits: one debit per window for the time worked. A US bank debit can be returned for up to 60 days; a returned debit pauses the pair's flows and the amount is owed again.",
+      "value": "charge"
+    },
+    {
+      "flags_required": [],
+      "setting": "rail_cost_payer",
+      "text": "The provider's processing fee is the payee's, as merchant; it is shown as a separate line, never folded into Ever's fee.",
+      "value": "payee"
+    },
+    {
+      "flags_required": [],
+      "setting": "payout_control",
+      "text": "The payee's own provider schedule pays them out (daily, weekly or monthly, and the provider's instant payouts); Ever creates no payouts and holds nothing back.",
+      "value": "rail_schedule"
+    },
+    {
+      "flags_required": [],
+      "setting": "fx_point",
+      "text": "One currency per flow; any conversion happens once, on the settlement transfer, at the rail's locked quote.",
+      "value": "transfer"
+    }
+  ],
+  "fees": {
+    "application": {
+      "currency": "USD",
+      "per_hour": "12.00",
+      "per_second": "0.003333",
+      "rate_exact": {
+        "den": "3",
+        "num": "1"
+      },
+      "to": "acct_platform"
+    },
+    "ever": {
+      "currency": "USD",
+      "per_hour": "0.60",
+      "per_second": "0.000167",
+      "rate_exact": {
+        "den": "60",
+        "num": "1"
+      }
+    },
+    "rail": [
+      {
+        "amount": "3.95",
+        "currency": "USD",
+        "event": "card_block_capture",
+        "note": "the provider's processing fee on a full block of 126.00, at its published prices (fake rail: Stripe US list prices as published 2026-10-31)",
+        "paid_by": "payee"
+      }
+    ],
+    "surcharge": {
+      "currency": "USD",
+      "per_hour": "6.00",
+      "per_second": "0.001667",
+      "rate_exact": {
+        "den": "6",
+        "num": "1"
+      },
+      "to": "acct_platform"
+    }
+  },
+  "first_charge": {
+    "every": "PT1H",
+    "kind": "authorize_then_capture",
+    "up_to": {
+      "amount": "126.00",
+      "currency": "USD",
+      "minor": 12600
+    }
+  },
+  "funding": {
+    "cadence": "PT1H",
+    "mode": "reserve"
+  },
+  "object": "flow_quote",
+  "pipe": "pipe_01M6QPK89T2RRT2HQ8QKNEAW70",
+  "rate": {
+    "amount": "120.00",
+    "currency": "USD",
+    "per": "hour",
+    "rate_exact": {
+      "den": "3",
+      "num": "10"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@ever-pay/live",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Ever Pay live client: SSE with reconnect and Last-Event-ID, and the exact BigInt ticker of doc 04 §9.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./solid": {
+      "types": "./src/solid.ts",
+      "default": "./src/solid.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "vectors": "node test/vectors/generate.mjs"
+  },
+  "dependencies": {
+    "@ever-pay/api-client": "workspace:*"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "solid-js": "^1.9.17",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

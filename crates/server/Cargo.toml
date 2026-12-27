@@ -1,0 +1,49 @@
+[package]
+name = "ever-pay-server"
+description = "Ever Pay T5: the server binary and its composition root"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ever-pay-server"
+path = "src/main.rs"
+
+[dependencies]
+ever-pay-mcp = { workspace = true }
+ever-pay-plugin-rail-polar = { workspace = true }
+ever-pay-plugin-rail-stripe = { workspace = true }
+ever-pay-core = { workspace = true }
+ever-pay-db = { workspace = true }
+ever-pay-ledger = { workspace = true }
+ever-pay-engine = { workspace = true }
+ever-pay-auth = { workspace = true }
+ever-pay-realtime = { workspace = true }
+ever-pay-plugin-api = { workspace = true }
+ever-pay-plugin-host = { workspace = true }
+ever-pay-plugin-hello = { workspace = true }
+ever-pay-plugin-rail-fake = { workspace = true }
+ever-pay-plugin-funding-reserve = { workspace = true }
+ever-pay-plugin-funding-charge = { workspace = true }
+ever-pay-plugin-risk-basic = { workspace = true }
+ever-pay-plugin-rate-models = { workspace = true }
+ever-pay-plugin-time-heartbeat = { workspace = true }
+ever-pay-plugin-notify-log = { workspace = true }
+ever-pay-action = { workspace = true }
+ever-pay-api = { workspace = true }
+ever-pay-worker = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+
+[lints]
+workspace = true

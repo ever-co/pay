@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+# `docker compose up` = Postgres 17 + ever-pay-server on the fake rail (constitution X).
+# `just db` starts only Postgres (port 55490) for tests.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ever_pay
+    ports:
+      - "127.0.0.1:55490:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - ever-pay-pg:/var/lib/postgresql/data
+
+  server:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/ever_pay
+      EVER_PAY_PUBLIC_URL: http://localhost:8790
+      EVER_PAY_RAIL_DEFAULT: fake
+      EVER_PAY_DEV_LOGIN: "1"
+      EVER_PAY_SECRET_KEY: dev-only-not-a-secret-change-me-0000000000
+    ports:
+      - "127.0.0.1:8790:8790"
+      - "127.0.0.1:8791:8791"
+    command: ["serve", "--roles", "api,worker,webhooks,live", "--migrate"]
+
+volumes:
+  ever-pay-pg:

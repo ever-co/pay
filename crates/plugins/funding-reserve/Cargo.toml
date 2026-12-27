@@ -1,0 +1,23 @@
+[package]
+name = "ever-pay-plugin-funding-reserve"
+description = "Ever Pay T4 plugin: funding-reserve"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+ever-pay-core = { workspace = true }
+ever-pay-plugin-api = { workspace = true }
+ever-pay-policy-api = { workspace = true }
+ever-pay-pipe-api = { workspace = true }
+ever-pay-rail-api = { workspace = true }
+
+[dev-dependencies]
+ever-pay-test-utils = { workspace = true }
+
+[lints]
+workspace = true

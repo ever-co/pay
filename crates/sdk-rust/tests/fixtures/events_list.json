@@ -1,0 +1,313 @@
+{
+  "data": [
+    {
+      "created": "2026-11-06T05:52:46.937997000Z",
+      "data": {
+        "object": {
+          "accrued": {
+            "amount": "0.06",
+            "as_of": "2026-11-06T05:52:47.023400000Z",
+            "currency": "USD"
+          },
+          "cap": {
+            "amount": "120.00",
+            "currency": "USD",
+            "minor": 12000
+          },
+          "charged": {
+            "amount": "0.00",
+            "currency": "USD",
+            "through": null
+          },
+          "closed_at": "2026-11-06T05:52:46.943531000Z",
+          "closed_reason": "requested",
+          "created": "2026-11-06T05:52:44.802142000Z",
+          "ends_at": "2036-11-03T05:52:44.838633000Z",
+          "fees": {
+            "application": {
+              "currency": "USD",
+              "per_hour": "13.00",
+              "per_second": "0.003611",
+              "rate_exact": {
+                "den": "36",
+                "num": "13"
+              },
+              "to": "acct_platform"
+            },
+            "ever": {
+              "currency": "USD",
+              "per_hour": "0.65",
+              "per_second": "0.000181",
+              "rate_exact": {
+                "den": "720",
+                "num": "13"
+              }
+            },
+            "rail": [
+              {
+                "amount": "4.07",
+                "currency": "USD",
+                "event": "card_block_capture",
+                "note": "the provider's processing fee on one full block or window, at its published prices; the actual fee is reported per charge",
+                "paid_by": "payee"
+              }
+            ],
+            "surcharge": null
+          },
+          "funding": {
+            "cadence": "PT1H",
+            "mode": "reserve",
+            "rail": "fake"
+          },
+          "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+          "livemode": false,
+          "mandate": null,
+          "metadata": {},
+          "next_charge": null,
+          "object": "flow",
+          "opened_at": "2026-11-06T05:52:44.838633000Z",
+          "paused_reason": null,
+          "payee": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+          "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+          "pipe": "pipe_01M6QPK89T2RRT2HQ8QKNEAW70",
+          "rate": {
+            "amount": "130.00",
+            "currency": "USD",
+            "per": "hour",
+            "rate_exact": {
+              "den": "18",
+              "num": "65"
+            }
+          },
+          "rate_exact": {
+            "den": "18",
+            "num": "65"
+          },
+          "reference": null,
+          "settled": {
+            "amount": "0.06",
+            "currency": "USD",
+            "through": "2026-11-06T05:52:46.943531000Z"
+          },
+          "starts_at": null,
+          "status": "closed",
+          "sync": {
+            "currency": "USD",
+            "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+            "paused_reason": null,
+            "rate": {
+              "den": "1",
+              "num": "0"
+            },
+            "residue_nano": "524165277",
+            "server_now": "2026-11-06T05:52:47.023400000Z",
+            "settled": "0.06",
+            "settled_through": "2026-11-06T05:52:46.943531000Z",
+            "state": "paused",
+            "stops_at": null
+          },
+          "test_clock": null,
+          "time_source": {
+            "kind": "clock"
+          }
+        }
+      },
+      "id": "evt_01M6QPNBXHTWPWR5JR4P237GG0",
+      "livemode": false,
+      "object": "event",
+      "related_object": {
+        "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+        "type": "flow",
+        "url": "/v1/flows/flow_01M6QPN9STDM0AAW44RQV062X9"
+      },
+      "type": "flow.closed"
+    },
+    {
+      "created": "2026-11-06T05:52:46.937997000Z",
+      "data": {
+        "object": {
+          "charge": null,
+          "created": "2026-11-06T05:52:46.937997000Z",
+          "fees": {
+            "application": {
+              "amount": "0.00",
+              "currency": "USD",
+              "minor": 0
+            },
+            "ever": {
+              "amount": "0.01",
+              "currency": "USD",
+              "minor": 1
+            },
+            "surcharge": {
+              "amount": "0.00",
+              "currency": "USD",
+              "minor": 0
+            }
+          },
+          "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+          "from": "2026-11-06T05:52:45.192748000Z",
+          "gross": {
+            "amount": "0.06",
+            "currency": "USD",
+            "minor": 6
+          },
+          "id": "chk_01M6QPNBTZ8FRD1ABJV378CQ95",
+          "ledger_entry": "led_01M6QPNBTZ789J9RF7YMR6Q96D",
+          "net": {
+            "amount": "0.05",
+            "currency": "USD",
+            "minor": 5
+          },
+          "object": "checkpoint",
+          "reason": "close",
+          "seq": 1,
+          "through": "2026-11-06T05:52:46.943531000Z"
+        }
+      },
+      "id": "evt_01M6QPNBWRT5FTMXF3VCVF35VH",
+      "livemode": false,
+      "object": "event",
+      "related_object": {
+        "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+        "type": "flow",
+        "url": "/v1/flows/flow_01M6QPN9STDM0AAW44RQV062X9"
+      },
+      "type": "flow.checkpointed"
+    },
+    {
+      "created": "2026-11-06T05:52:45.253001000Z",
+      "data": {
+        "object": {
+          "accrued": {
+            "amount": "0.00",
+            "as_of": "2026-11-06T05:52:45.294636000Z",
+            "currency": "USD"
+          },
+          "cap": {
+            "amount": "120.00",
+            "currency": "USD",
+            "minor": 12000
+          },
+          "charged": {
+            "amount": "0.00",
+            "currency": "USD",
+            "through": null
+          },
+          "closed_at": null,
+          "created": "2026-11-06T05:52:44.802142000Z",
+          "ends_at": "2036-11-03T05:52:44.838633000Z",
+          "fees": {
+            "application": {
+              "currency": "USD",
+              "per_hour": "13.00",
+              "per_second": "0.003611",
+              "rate_exact": {
+                "den": "36",
+                "num": "13"
+              },
+              "to": "acct_platform"
+            },
+            "ever": {
+              "currency": "USD",
+              "per_hour": "0.65",
+              "per_second": "0.000181",
+              "rate_exact": {
+                "den": "720",
+                "num": "13"
+              }
+            },
+            "rail": [
+              {
+                "amount": "4.07",
+                "currency": "USD",
+                "event": "card_block_capture",
+                "note": "the provider's processing fee on one full block or window, at its published prices; the actual fee is reported per charge",
+                "paid_by": "payee"
+              }
+            ],
+            "surcharge": null
+          },
+          "funding": {
+            "cadence": "PT1H",
+            "mode": "reserve",
+            "rail": "fake"
+          },
+          "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+          "livemode": false,
+          "mandate": null,
+          "metadata": {},
+          "next_charge": {
+            "amount": {
+              "amount": "129.99",
+              "currency": "USD",
+              "minor": 12999
+            },
+            "at": "2026-11-06T06:52:44.984603000Z",
+            "kind": "capture",
+            "reservation": "rsv_01M6QPN9W9XH65PV8Z97B9A82M",
+            "up_to": true
+          },
+          "object": "flow",
+          "opened_at": "2026-11-06T05:52:44.838633000Z",
+          "paused_reason": null,
+          "payee": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+          "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+          "pipe": "pipe_01M6QPK89T2RRT2HQ8QKNEAW70",
+          "rate": {
+            "amount": "130.00",
+            "currency": "USD",
+            "per": "hour",
+            "rate_exact": {
+              "den": "18",
+              "num": "65"
+            }
+          },
+          "rate_exact": {
+            "den": "18",
+            "num": "65"
+          },
+          "reference": null,
+          "settled": {
+            "amount": "0.00",
+            "currency": "USD",
+            "through": "2026-11-06T05:52:45.192748000Z"
+          },
+          "starts_at": null,
+          "status": "active",
+          "sync": {
+            "currency": "USD",
+            "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+            "paused_reason": null,
+            "rate": {
+              "den": "18",
+              "num": "65"
+            },
+            "residue_nano": "449196666",
+            "server_now": "2026-11-06T05:52:45.294636000Z",
+            "settled": "0.00",
+            "settled_through": "2026-11-06T05:52:45.261232000Z",
+            "state": "accruing",
+            "stops_at": "2026-11-06T06:48:08.213762155Z"
+          },
+          "test_clock": null,
+          "time_source": {
+            "kind": "clock"
+          }
+        }
+      },
+      "id": "evt_01M6QPNA7NSYRK4XKWYSN6H92G",
+      "livemode": false,
+      "object": "event",
+      "related_object": {
+        "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+        "type": "flow",
+        "url": "/v1/flows/flow_01M6QPN9STDM0AAW44RQV062X9"
+      },
+      "type": "flow.resumed"
+    }
+  ],
+  "has_more": true,
+  "next_cursor": "evt_01M6QPNA7NSYRK4XKWYSN6H92G",
+  "object": "list"
+}

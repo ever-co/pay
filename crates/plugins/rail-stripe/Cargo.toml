@@ -1,0 +1,43 @@
+[package]
+name = "ever-pay-plugin-rail-stripe"
+description = "Ever Pay T4 plugin: rail-stripe (Standard accounts, direct charges, application fees — the stripe_direct pipe)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+ever-pay-core = { workspace = true }
+ever-pay-plugin-api = { workspace = true }
+ever-pay-rail-api = { workspace = true }
+ever-pay-pipe-api = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+# The notification verifier: HMAC-SHA256 over `t.payload`, constant-time compare (`verify_slice`).
+hmac = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+# connect.stripe.com (OAuth token exchange and deauthorize) is not in async-stripe; rustls only.
+reqwest = { workspace = true }
+# The async-stripe release candidate (as in ever-co/now), pinned exact in the workspace, used
+# ONLY here — no Stripe type appears in any public signature of this crate.
+async-stripe = { workspace = true }
+async-stripe-core = { workspace = true }
+async-stripe-connect = { workspace = true }
+async-stripe-payment = { workspace = true }
+async-stripe-shared = { workspace = true }
+async-stripe-types = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["net", "io-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,38 @@
+# Checks the design corpus: relative links resolve, every Markdown file is UTF-8 with LF endings,
+# and the banned-vocabulary list from docs/01 §5 is respected on the public-facing docs.
+# Code CI (fmt, clippy, deny, tiers, tests) arrives with spec 001.
+name: docs-check
+
+on:
+  pull_request:
+  push:
+    branches: [develop, stage, main]
+
+permissions:
+  contents: read
+
+jobs:
+  links-and-vocabulary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Relative links resolve; LF endings; banned vocabulary
+        # The same script developers run locally (`just docs-check`); it uses process substitution so
+        # a file with no links does not trip `pipefail` the way an inline grep pipeline did. It also
+        # runs the banned-vocabulary check (the full docs/01 §5 list with word boundaries and the
+        # `<!-- vocab-ok -->` allow marker), so a local pass means a CI pass.
+        run: bash tools/docs-check.sh
+      - name: Banned vocabulary on public-facing docs (docs/01 §5) — the same list, run once more so the failure is annotated
+        shell: bash
+        run: |
+          # The naming and compliance docs discuss these words deliberately; the product-facing docs
+          # must not use them unqualified.
+          # The list is the full one from docs/01 §5 with word boundaries and plural forms; a line that
+          # names a banned word on purpose carries `<!-- vocab-ok -->` and is skipped.
+          set -euo pipefail
+          files="docs/02-concepts.md docs/08-api.md docs/09-sdks-cli-widgets.md docs/10-platform-and-ui.md"
+          banned='\b(blockchains?|chains?|wallets?|tokens?|gas|on-chain|off-chain|mints?|burns?|smart contracts?|address(es)?|crypto)\b'
+          if grep -niE "$banned" $files | grep -v 'vocab-ok'; then
+            echo "::error::banned vocabulary in a public-facing doc (docs/01 §5)"; exit 1; fi

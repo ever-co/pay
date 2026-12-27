@@ -1,0 +1,16 @@
+{
+  "expires_at": "2026-11-07T05:52:44.657713000Z",
+  "id": "cs_01M6QPN9K8W2NFJ4ZNWXK4JSFN",
+  "kind": "save_method",
+  "livemode": false,
+  "mandate_text": "I, Acme, authorize Ever Pay, on behalf of the people I pay through it, to charge this card for a series of payments for time worked at the agreed rate multiplied by the seconds worked. Time is billed in blocks of up to one hour (longer for low rates, never more than 4 days): the first block is authorized on my card before it runs and only the time actually worked is captured at the end of each block; the rest of each authorization is released. Charges are made on the payee's own account and appear under the payee's name. I can stop future charges at any time by pausing or closing the flow; time already worked remains payable. A change of card brand needs a new agreement.",
+  "method_kind": "card",
+  "object": "hosted_session",
+  "party": {
+    "name": "Acme"
+  },
+  "rail": "fake",
+  "return_url": null,
+  "status": "complete",
+  "stripe": null
+}

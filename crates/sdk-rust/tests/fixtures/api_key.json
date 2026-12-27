@@ -1,0 +1,18 @@
+{
+  "agent": true,
+  "created": "2026-11-06T05:52:47.753689000Z",
+  "id": "key_01M6QPNCMAP7D8GVTHQ5HVHD4R",
+  "idempotency_key": "fixture-key",
+  "kind": "restricted",
+  "last_used_at": null,
+  "livemode": false,
+  "mandate": "mnd_01M6QPNCK4SGNM4HP2NFVTDR6K",
+  "name": "agent",
+  "object": "api_key",
+  "redacted": "rk_test_…Dd6m",
+  "scopes": [
+    "*"
+  ],
+  "secret": "rk_test_REDACTED",
+  "status": "active"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "ever-pay/rail-pricing/1",
+  "rail": "stripe",
+  "checked_on": "2026-10-31",
+  "next_check_due": "2026-11-30",
+  "how_checked": "Read by a person on the date above: stripe.com/pricing (United States, standard pricing for direct charges on a Standard account), docs.stripe.com/payments/ach-direct-debit, docs.stripe.com/rate-limits, docs.stripe.com/payments/place-a-hold-on-a-payment-method. Recorded in docs/06-rails-and-connectors.md §2.1 and §3.1. Never scraped: a monthly manual check changes this file and its date together (spec 005 FR-050).",
+  "methods": {
+    "card": {
+      "currency": "USD",
+      "min_amount_minor": 50,
+      "fixed_fee_minor": 30,
+      "proportional_ppm": 29000,
+      "fee_cap_minor": null,
+      "target_fee_share_ppm": 31500,
+      "authorization_horizon": "P4DT18H",
+      "reversal_window": "P120D",
+      "request_budget_per_second": { "test": 25, "live": 100 },
+      "notes": "2.9% + $0.30 per successful domestic card charge; +1.5% international cards and +1% currency conversion are not modelled (USD only). Visa merchant-initiated authorizations live 4 days 18 hours, other brands 7 days; the per-charge capture_before Stripe returns wins over this horizon. Disputes up to about 120 days, $15 fee, borne by the connected account on a direct charge."
+    },
+    "us_bank_account": {
+      "currency": "USD",
+      "min_amount_minor": 50,
+      "fixed_fee_minor": 0,
+      "proportional_ppm": 8000,
+      "fee_cap_minor": 500,
+      "target_fee_share_ppm": 8000,
+      "authorization_horizon": null,
+      "reversal_window": "P60D",
+      "request_budget_per_second": { "test": 25, "live": 100 },
+      "notes": "ACH Direct Debit 0.8% capped at $5.00 (T+4 settlement; 1.2% for T+2 is not used). Cannot reserve: no authorization exists, so funding is one charge per window. Consumer returns up to 60 days; a $4 failure fee is not modelled. The fee share only falls as the amount grows (the cap), so the target equals the proportional fee and the block floor is the minimum amount."
+    }
+  }
+}

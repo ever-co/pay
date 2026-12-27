@@ -1,0 +1,734 @@
+{
+  "cacheScope": "server",
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Close a flow"
+      },
+      "description": "Close a flow for good: the final checkpoint is taken and the payer is charged for exactly the time accrued; any unused authorization is released. A closed flow cannot be reopened.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "The flow id (flow_…).",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_close_flow",
+      "title": "Close a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Connect a payee's payment account"
+      },
+      "description": "Start connecting a payee's own payment account (their own Stripe account on stripe_direct). Returns a link to send to the payee; the payee completes it themselves. Money lands in that account, never with Ever.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "payee": {
+            "description": "The payee id (pye_…).",
+            "pattern": "^pye_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "return_url": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payee"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_connect_payee",
+      "title": "Connect a payee's payment account"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create a payee"
+      },
+      "description": "Create a payee: the person, company or service that is paid. A new payee cannot receive money until they connect their own payment account; call ever_pay_connect_payee next.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "ISO 3166 two-letter country code.",
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "external_id": {
+            "description": "Your own id for this payee.",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Default human.",
+            "enum": [
+              "human",
+              "software",
+              "agent_operator"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_create_payee",
+      "title": "Create a payee"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create a payer"
+      },
+      "description": "Create a payer: the business or person who pays. A payer needs a saved payment method before a flow can open; call ever_pay_save_payment_method next.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string"
+          },
+          "email": {
+            "format": "email",
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_create_payer",
+      "title": "Create a payer"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read a flow"
+      },
+      "description": "Read a flow: status and why it is paused, the rate, what has accrued and been charged, the fees per second and per hour, the next charge, and the sync a ticker counts from.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "The flow id (flow_…).",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_get_flow",
+      "title": "Read a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "When is the next charge"
+      },
+      "description": "When the next charge happens and up to how much: for one flow (give flow) or across a payer's flows (give payer), with what was charged today and this week.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "maxProperties": 1,
+        "minProperties": 1,
+        "properties": {
+          "flow": {
+            "description": "A flow id.",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "payer": {
+            "description": "A payer id.",
+            "pattern": "^pyr_[0-9A-Za-z]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "ever_pay_get_next_charge",
+      "title": "When is the next charge"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read a pipe's compliance notes"
+      },
+      "description": "Read the plain-English note for every setting of a pipe: who holds money, how the payer is charged, who pays the provider's processing fee, and any deployment flag a setting needs. Show these to the person before they choose a pipe.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "pipe": {
+            "description": "The pipe id (pipe_…).",
+            "pattern": "^pipe_[0-9A-Za-z]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pipe"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_get_pipe_notes",
+      "title": "Read a pipe's compliance notes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Receipts of a flow"
+      },
+      "description": "Everything a flow was charged and why: each authorization, capture, charge and refund, and each checkpoint with its gross, fees and net.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "The flow id (flow_…).",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_get_receipts",
+      "title": "Receipts of a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List events"
+      },
+      "description": "List what happened, newest first (30 days): flow.opened, flow.paused, charge.captured, charge.failed, approval.requested and the rest. Filter by type or by the object it is about.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "related": {
+            "description": "An object id, e.g. flow_…",
+            "type": "string"
+          },
+          "type": {
+            "description": "An event type, e.g. flow.paused.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "ever_pay_list_events",
+      "title": "List events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List pipes"
+      },
+      "description": "List the pipes of this account. A pipe is the path a flow's money runs through (for example stripe_direct: the payee is the merchant on their own Stripe account and every second is billed to the payer). Use it to pick a pipe or to see which one is the default.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "ever_pay_list_pipes",
+      "title": "List pipes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Open a flow"
+      },
+      "description": "Start paying a payee by the second at a rate, from a payer's saved payment method. With an agent key the flow runs under the key's mandate; above the mandate's threshold the answer asks a person to approve, then you call again with approval_token. Set cap (the most it may ever cost) whenever you can.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_token": {
+            "description": "Only when retrying after a person approved: the one-time value the approval returned.",
+            "type": "string"
+          },
+          "cap": {
+            "additionalProperties": false,
+            "description": "Optional. The most this flow may ever accrue.",
+            "properties": {
+              "amount": {
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "type": "object"
+          },
+          "ends_at": {
+            "description": "Optional. When it stops by itself (RFC 3339).",
+            "format": "date-time",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "payee": {
+            "description": "The payee id.",
+            "pattern": "^pye_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "payer": {
+            "description": "The payer id.",
+            "pattern": "^pyr_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "pipe": {
+            "description": "Optional.",
+            "pattern": "^pipe_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "rate": {
+            "additionalProperties": false,
+            "description": "The rate the payer pays the payee.",
+            "properties": {
+              "amount": {
+                "description": "A decimal amount in major units, as a string: \"120.00\".",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              },
+              "currency": {
+                "description": "ISO 4217 code; USD only.",
+                "type": "string"
+              },
+              "per": {
+                "description": "The unit of time. There is no month: a month has no fixed length.",
+                "enum": [
+                  "second",
+                  "minute",
+                  "hour",
+                  "day",
+                  "week"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency",
+              "per"
+            ],
+            "type": "object"
+          },
+          "reference": {
+            "description": "Your reference for the work, shown on charges.",
+            "type": "string"
+          },
+          "starts_at": {
+            "description": "Optional. A scheduled start (RFC 3339).",
+            "format": "date-time",
+            "type": "string"
+          },
+          "time_source": {
+            "description": "Optional. {\"kind\":\"clock\"} (default) or {\"kind\":\"heartbeat\",\"lease\":\"PT60S\"}: a heartbeat flow pauses when heartbeats stop.",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "clock",
+                  "heartbeat"
+                ],
+                "type": "string"
+              },
+              "lease": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "payer",
+          "payee",
+          "rate"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_open_flow",
+      "title": "Open a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Pause a flow"
+      },
+      "description": "Pause a flow. A paused flow accrues nothing; time already worked stays payable. Pausing a paused flow changes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "The flow id (flow_…).",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_pause_flow",
+      "title": "Pause a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Pay for a bounded piece of work"
+      },
+      "description": "Pay a payee by the second for one bounded piece of work: opens a flow capped at max_amount and, when for is given, ending by itself after that long. Close it with ever_pay_close_flow when the work is done; the payer is charged only for the time used. Runs under the caller's mandate; above it a person must approve.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_token": {
+            "description": "Only when retrying after a person approved: the one-time value the approval returned.",
+            "type": "string"
+          },
+          "description": {
+            "description": "What the work is (stored as the flow's reference).",
+            "minLength": 1,
+            "type": "string"
+          },
+          "for": {
+            "description": "Optional ISO 8601 duration, e.g. PT2H: the flow ends by itself after this long.",
+            "pattern": "^P(?:\\d+D)?(?:T(?:\\d+H)?(?:\\d+M)?(?:\\d+S)?)?$",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "max_amount": {
+            "additionalProperties": false,
+            "description": "The most this work may cost.",
+            "properties": {
+              "amount": {
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "type": "object"
+          },
+          "payee": {
+            "description": "The payee id.",
+            "pattern": "^pye_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "payer": {
+            "description": "The payer id.",
+            "pattern": "^pyr_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "rate": {
+            "additionalProperties": false,
+            "description": "The rate.",
+            "properties": {
+              "amount": {
+                "description": "A decimal amount in major units, as a string: \"120.00\".",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              },
+              "currency": {
+                "description": "ISO 4217 code; USD only.",
+                "type": "string"
+              },
+              "per": {
+                "description": "The unit of time. There is no month: a month has no fixed length.",
+                "enum": [
+                  "second",
+                  "minute",
+                  "hour",
+                  "day",
+                  "week"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency",
+              "per"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "payer",
+          "payee",
+          "rate",
+          "max_amount",
+          "description"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_pay_for",
+      "title": "Pay for a bounded piece of work"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Quote a flow"
+      },
+      "description": "Preview a flow before opening it: Ever's fee as an amount per second and per hour, any application fee or surcharge, the provider's processing fee and who pays it, the first charge, and the pipe's notes. Nothing opens and no money moves.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "payee": {
+            "description": "The payee id.",
+            "pattern": "^pye_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "payer": {
+            "description": "The payer id.",
+            "pattern": "^pyr_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "pipe": {
+            "description": "Optional. Default: the payer's pipe, else the account's.",
+            "pattern": "^pipe_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "rate": {
+            "additionalProperties": false,
+            "description": "The rate the payer pays the payee.",
+            "properties": {
+              "amount": {
+                "description": "A decimal amount in major units, as a string: \"120.00\".",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              },
+              "currency": {
+                "description": "ISO 4217 code; USD only.",
+                "type": "string"
+              },
+              "per": {
+                "description": "The unit of time. There is no month: a month has no fixed length.",
+                "enum": [
+                  "second",
+                  "minute",
+                  "hour",
+                  "day",
+                  "week"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency",
+              "per"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "payer",
+          "payee",
+          "rate"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_quote_flow",
+      "title": "Quote a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Resume a flow"
+      },
+      "description": "Resume a paused flow. It may authorize the next block of time on the payer's card first; if that fails the answer says what fixes it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "The flow id (flow_…).",
+            "pattern": "^flow_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_resume_flow",
+      "title": "Resume a flow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Save a payer's card or bank account"
+      },
+      "description": "Create a hosted page where the payer saves a card or a US bank account once. Returns a link to send to the payer; card numbers never pass through you or through this tool.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotency_key": {
+            "description": "Optional. Send the same value when retrying the same request so it happens at most once.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Default card.",
+            "enum": [
+              "card",
+              "us_bank_account"
+            ],
+            "type": "string"
+          },
+          "payer": {
+            "description": "The payer id (pyr_…).",
+            "pattern": "^pyr_[0-9A-Za-z]+$",
+            "type": "string"
+          },
+          "return_url": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payer"
+        ],
+        "type": "object"
+      },
+      "name": "ever_pay_save_payment_method",
+      "title": "Save a payer's card or bank account"
+    }
+  ],
+  "ttlMs": 3600000
+}

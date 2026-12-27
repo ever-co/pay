@@ -1,0 +1,28 @@
+{
+  "name": "@ever-pay/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "pay-app.ever.co/docs — Docusaurus 3, the Scalar API reference over the committed OpenAPI document, every page also as Markdown, and llms.txt.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node scripts/prebuild.mjs && docusaurus build",
+    "start": "node scripts/prebuild.mjs && docusaurus start",
+    "serve": "docusaurus serve",
+    "check": "node scripts/prebuild.mjs --check",
+    "gen:pipes": "node scripts/gen-pipes.mjs",
+    "clear": "docusaurus clear"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "3.1.1",
+    "@scalar/api-reference": "1.75.0",
+    "clsx": "2.1.1",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

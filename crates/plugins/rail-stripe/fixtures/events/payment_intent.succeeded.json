@@ -1,0 +1,35 @@
+{
+  "id": "evt_3QpiSucceeded0001",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793458800,
+  "data": {
+    "object": {
+      "id": "pi_3QpiBlock0001",
+      "object": "payment_intent",
+      "amount": 12000,
+      "amount_capturable": 0,
+      "amount_received": 2906,
+      "application": "ca_TestClient",
+      "application_fee_amount": 15,
+      "capture_method": "manual",
+      "confirmation_method": "automatic",
+      "created": 1793455200,
+      "currency": "usd",
+      "customer": "cus_PayerOnAccount01",
+      "description": "Acme for Ada, block 2026-10-31T14:00Z",
+      "last_payment_error": null,
+      "latest_charge": "ch_3QpiBlock0001",
+      "livemode": false,
+      "metadata": { "ever_pay_key": "blk:flw_01:1:auth" },
+      "payment_method": "pm_1QclonedCard0001",
+      "payment_method_types": ["card"],
+      "status": "succeeded"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": "req_capture0001", "idempotency_key": "blk:flw_01:1" },
+  "type": "payment_intent.succeeded"
+}

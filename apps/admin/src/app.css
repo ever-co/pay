@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@import "tailwindcss";
+@import "@ever-pay/kit/tokens.css";
+
+@source "../../../packages/kit/src";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}

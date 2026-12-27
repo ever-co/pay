@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: Apache-2.0
+name: ci
+
+# The gates of constitution IX / doc 15: format, clippy -D warnings, licences, the architecture
+# guards (each with its known-dirty self-test), the OpenAPI drift check, every test on real Postgres
+# (a skipped DB test is a failure here), and the web builds and tests.
+on:
+  pull_request:
+    branches: [develop, stage, main]
+  push:
+    branches: [develop, stage, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.RUNNER_LINUX_X64_8 || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["55490:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      EVER_PAY_REQUIRE_DB_TESTS: "1"
+      EVER_PAY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55490/postgres
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.98
+        with:
+          components: clippy, rustfmt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          # pnpm comes from corepack after this step; setup-node's automatic pnpm cache would
+          # look for it first and fail
+          package-manager-cache: false
+      - name: format
+        run: cargo fmt --all -- --check
+      - name: clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: guards
+        run: |
+          node tools/check-crate-tiers.mjs --self-test && node tools/check-crate-tiers.mjs
+          node tools/check-core-purity.mjs --self-test && node tools/check-core-purity.mjs
+          node tools/check-spdx.mjs --self-test && node tools/check-spdx.mjs
+          node tools/check-vocabulary.mjs --self-test && node tools/check-vocabulary.mjs
+      - name: openapi drift
+        run: |
+          cargo run -q -p ever-pay-server -- openapi --out target/openapi.fresh.json
+          diff -u contracts/openapi/ever-pay.v1.json target/openapi.fresh.json
+      - name: tests (real Postgres)
+        run: cargo test --workspace
+      - name: licences
+        run: |
+          cargo install --locked cargo-deny@0.18.5 || true
+          cargo deny check licenses bans
+      - name: docs
+        run: bash tools/docs-check.sh
+
+  web:
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          # pnpm comes from corepack after this step; setup-node's automatic pnpm cache would
+          # look for it first and fail
+          package-manager-cache: false
+      - run: npm install -g corepack@0.36.0 && corepack enable
+      - name: install
+        env:
+          VERDACCIO_REGISTRY: ${{ github.event_name != 'pull_request' && vars.VERDACCIO_REGISTRY || '' }}
+        run: |
+          if [ -n "$VERDACCIO_REGISTRY" ]; then pnpm config set registry "$VERDACCIO_REGISTRY"; fi
+          pnpm install --frozen-lockfile
+      - run: pnpm -r --if-present test
+      - run: pnpm -r --if-present build

@@ -1,0 +1,25 @@
+{
+  "id": "evt_1QdisputeClosed01",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1795000000,
+  "data": {
+    "object": {
+      "id": "du_1QdisputeOpen01",
+      "object": "dispute",
+      "amount": 2906,
+      "charge": "ch_3QpiBlock0001",
+      "currency": "usd",
+      "livemode": false,
+      "payment_intent": "pi_3QpiBlock0001",
+      "reason": "fraudulent",
+      "status": "won"
+    },
+    "previous_attributes": { "status": "under_review" }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "charge.dispute.closed"
+}

@@ -1,0 +1,80 @@
+# Licence and supply-chain policy.
+#
+# Constitution principle II: every dependency must be MIT or Apache-2.0. Ever Pay is Apache-2.0
+# from its first commit, and a copyleft dependency would foreclose that. This file makes that a
+# gate rather than an intention: cargo-deny enforces it in CI.
+#
+# Version parity with a sibling project never overrides licence policy: `resvg`, for example, is
+# MPL-2.0 before 0.45 and Apache-2.0/MIT from 0.45, and this file is why that is checkable rather
+# than remembered.
+
+[graph]
+all-features = true
+
+[licenses]
+# The allow-list IS the policy. Anything not named here fails the build, which is the correct
+# default: a new dependency arriving under an unreviewed licence should stop the line.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    # Permissive and uncontroversial; all are BSD/MIT-equivalent in substance.
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    # Public-domain-equivalent dedication.
+    "Unlicense",
+]
+confidence-threshold = 0.9
+
+# Our own crates are Apache-2.0 and carry publish = false, so this skips exactly them and nothing
+# else — the policy still applies in full to everything we did not write.
+private = { ignore = true }
+
+# Per-crate exceptions, granted narrowly and with a stated reason.
+#
+# An exception names ONE crate. Adding its licence to the allow-list above would grant the same
+# permission to every future dependency under that licence, silently — which is how a policy
+# erodes without anyone deciding to erode it.
+[[licenses.exceptions]]
+name = "webpki-roots"
+allow = ["CDLA-Permissive-2.0"]
+# Why: this crate is Mozilla's CA root certificate store — DATA, not code, which is what the
+# Community Data License Agreement is written for. It is permissive: no copyleft, no reciprocal
+# obligation on anything that uses it, and no attribution burden in 2.0. It reaches us through
+# rustls, which we chose deliberately so there is no system OpenSSL to vendor or patch.
+#
+# ⚠️ This is a deliberate exception to the permissive-licence policy above. The alternative is
+# rustls-native-certs, which uses the operating system trust store instead — smaller dependency,
+# but the self-host story then varies by host OS.
+
+# When a crate has unparseable licence metadata, clarify it HERE with its evidence — never by
+# lowering the confidence threshold, which would weaken the check for every crate at once.
+
+[bans]
+multiple-versions = "warn"
+
+# Wildcard version requirements are banned because they make a build unreproducible — except for
+# path dependencies, which is how every crate in this workspace refers to its siblings.
+wildcards = "deny"
+allow-wildcard-paths = true
+
+# Bans with reasons, so a future reader knows whether the reason still holds.
+deny = [
+    # An unbounded channel in the real-time path is the OOM the bounded fan-out exists to prevent.
+    # The clippy `disallowed-methods` ban covers direct use; this would catch a dependency that
+    # reintroduced the pattern wholesale.
+    { name = "openssl", reason = "rustls only: one TLS stack, no system OpenSSL to vendor or patch" },
+    { name = "openssl-sys", reason = "see openssl" },
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

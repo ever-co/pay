@@ -1,0 +1,9 @@
+{
+  "connect_session_url": "/v1/payees/pye_01M6QPNCGZ2DN92WCK1SHV0GEM/connect/sessions",
+  "detail": "the payee has not connected their own payment account on this pipe's rail",
+  "payee": "pye_01M6QPNCGZ2DN92WCK1SHV0GEM",
+  "slug": "payee_not_connected",
+  "status": 409,
+  "title": "payee not connected",
+  "type": "https://pay-app.ever.co/errors/payee_not_connected"
+}

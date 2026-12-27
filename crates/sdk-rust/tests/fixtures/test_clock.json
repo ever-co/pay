@@ -1,0 +1,11 @@
+{
+  "created": "2026-11-06T05:52:47.792638000Z",
+  "frozen_time": "2026-11-01T00:00:00.000000000Z",
+  "id": "tc_01M6QPNCNCT876BQMJQP1Y5XRX",
+  "idempotency_key": "fixture-key",
+  "livemode": false,
+  "name": "month",
+  "object": "test_clock",
+  "pending_jobs": 0,
+  "status": "ready"
+}

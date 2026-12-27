@@ -1,0 +1,5 @@
+# Docusaurus output and the files the prebuild stages from elsewhere in the repo.
+/build
+/.docusaurus
+/static/openapi/
+/static/api/

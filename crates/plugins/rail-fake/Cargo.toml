@@ -1,0 +1,26 @@
+[package]
+name = "ever-pay-plugin-rail-fake"
+description = "Ever Pay T4 plugin: the sandbox rail"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+ever-pay-pipe-api = { workspace = true }
+ever-pay-core = { workspace = true }
+ever-pay-plugin-api = { workspace = true }
+ever-pay-rail-api = { workspace = true }
+async-trait = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[lints]
+workspace = true

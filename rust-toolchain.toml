@@ -1,0 +1,8 @@
+# Pinned so CI, sccache, cargo-msrv and rust-analyzer all agree.
+# 1.98 is current stable (released 2026-08-18) and the workspace MSRV.
+# ever-os pins 1.88 only because a transitive dep needed let-chains; Ever has
+# no such constraint and starts on edition 2024 at current stable.
+[toolchain]
+channel = "1.98"
+components = ["clippy", "rustfmt", "rust-src", "rust-analyzer"]
+profile = "default"

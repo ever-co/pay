@@ -1,0 +1,12 @@
+{
+  "expires_at": "2026-11-07T05:52:44.453516000Z",
+  "id": "cs_01M6QPN9D0RYGKJZPA6R7130M0",
+  "idempotency_key": "fixture-key",
+  "kind": "connect",
+  "livemode": false,
+  "object": "connect_session",
+  "rail": "fake",
+  "return_url": null,
+  "status": "open",
+  "url": "http://127.0.0.1:8990/p/connect/cs_01M6QPN9D0RYGKJZPA6R7130M0"
+}

@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "amount": {
+        "amount": "120.00",
+        "currency": "USD",
+        "minor": 12000
+      },
+      "application_fee": {
+        "amount": "12.60",
+        "currency": "USD",
+        "minor": 1260
+      },
+      "block": {
+        "from": "2026-11-06T05:52:44.920610000Z",
+        "through": "2026-11-06T06:52:44.920610000Z"
+      },
+      "created": "2026-11-06T05:52:44.935978000Z",
+      "failure": null,
+      "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+      "id": "chg_01M6QPN9WG7J3XCK7H0DBXA563",
+      "kind": "authorize",
+      "livemode": false,
+      "metadata": {},
+      "object": "charge",
+      "payee": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+      "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+      "pipe": "pipe_01M6QPK89T2RRT2HQ8QKNEAW70",
+      "provider_ref": "pi_fake_ok_cabec4a6fdad08d2",
+      "rail": "fake",
+      "rail_cost": null,
+      "rail_cost_paid_by": null,
+      "reservation": "rsv_01M6QPN9W9XH65PV8Z97B9A82M",
+      "status": "succeeded"
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null,
+  "object": "list"
+}

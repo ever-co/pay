@@ -1,0 +1,14 @@
+{
+  "id": "evt_1QappDeauthorized",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793541600,
+  "data": {
+    "object": { "id": "ca_TestClient", "object": "application", "name": "Ever Pay (test)" }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "account.application.deauthorized"
+}

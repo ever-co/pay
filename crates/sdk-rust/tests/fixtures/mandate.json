@@ -1,0 +1,33 @@
+{
+  "allowed_payees": null,
+  "created": "2026-11-06T05:52:47.714028000Z",
+  "expires_at": null,
+  "grantee": {
+    "key": null
+  },
+  "id": "mnd_01M6QPNCK4SGNM4HP2NFVTDR6K",
+  "idempotency_key": "fixture-key",
+  "livemode": false,
+  "max_flow_total": {
+    "amount": "500.00",
+    "currency": "USD",
+    "minor": 50000
+  },
+  "max_per_interval": null,
+  "max_rate": {
+    "currency": "USD",
+    "per_hour": "200.00",
+    "rate_exact": {
+      "den": "9",
+      "num": "50"
+    }
+  },
+  "object": "mandate",
+  "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+  "requires_confirmation_above": {
+    "amount": "50.00",
+    "currency": "USD",
+    "minor": 5000
+  },
+  "status": "active"
+}

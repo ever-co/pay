@@ -1,0 +1,30 @@
+{
+  "type": "order.paid",
+  "timestamp": "2026-10-31T14:00:00Z",
+  "data": {
+    "id": "ord_01JCPOLARORDER0001",
+    "created_at": "2026-10-31T14:00:00Z",
+    "status": "paid",
+    "paid": true,
+    "subtotal_amount": 4200,
+    "discount_amount": 0,
+    "net_amount": 4200,
+    "tax_amount": 0,
+    "total_amount": 4200,
+    "currency": "usd",
+    "billing_reason": "subscription_cycle",
+    "organization_id": "org_01JCPOLARORG00001",
+    "customer_id": "cus_01JCPOLARCUST0001",
+    "product_id": "prod_01JCPOLARPROD0001",
+    "subscription_id": "sub_01JCPOLARSUB00001",
+    "customer": {
+      "id": "cus_01JCPOLARCUST0001",
+      "external_id": "payer_01",
+      "email": "billing@acme.example",
+      "organization_id": "org_01JCPOLARORG00001"
+    },
+    "items": [
+      { "label": "Agent seconds", "amount": 4200, "tax_amount": 0, "proration": false, "product_price_id": "price_01JCMETERED00001" }
+    ]
+  }
+}

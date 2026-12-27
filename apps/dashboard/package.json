@@ -1,0 +1,38 @@
+{
+  "name": "@ever-pay/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Ever Pay dashboard (pay-app.ever.co): payees, payers, flows, pipes, developers, the portal and the hosted pages. A Vite SPA the Rust server serves same-origin.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "vite --mode mock",
+    "build": "tsc -p tsconfig.json && vite build",
+    "build:mock": "vite build --mode mock --outDir dist-mock",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ever-pay/api-client": "workspace:*",
+    "@ever-pay/kit": "workspace:*",
+    "@ever-pay/live": "workspace:*",
+    "@ever-pay/widgets": "workspace:*",
+    "@solidjs/router": "^1.0.1",
+    "solid-js": "^1.9.17"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@solidjs/testing-library": "^0.8.10",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "happy-dom": "^20.12.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "5.9.3",
+    "vite": "^8.2.2",
+    "vite-plugin-solid": "^2.11.14",
+    "vitest": "^4.1.11"
+  }
+}

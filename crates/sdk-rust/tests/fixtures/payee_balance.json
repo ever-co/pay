@@ -1,0 +1,59 @@
+{
+  "charged": {
+    "amount": "0.00",
+    "currency": "USD",
+    "minor": 0
+  },
+  "earned": {
+    "amount": "0.00",
+    "currency": "USD",
+    "minor": 0
+  },
+  "earning_rate": {
+    "currency": "USD",
+    "per_hour": "130.00",
+    "per_second": "0.036111",
+    "rate_exact": {
+      "den": "18",
+      "num": "65"
+    }
+  },
+  "labels": {
+    "charged": "billed to payers so far",
+    "earned": "earned",
+    "provider_balance": "in your Stripe balance"
+  },
+  "live": [
+    {
+      "currency": "USD",
+      "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+      "paused_reason": null,
+      "rate": {
+        "den": "18",
+        "num": "65"
+      },
+      "residue_nano": "449196666",
+      "server_now": "2026-11-06T05:52:45.345339000Z",
+      "settled": "0.00",
+      "settled_through": "2026-11-06T05:52:45.261232000Z",
+      "state": "accruing",
+      "stops_at": "2026-11-06T06:48:08.213762155Z"
+    }
+  ],
+  "object": "payee_balance",
+  "payee": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+  "provider_balance": {
+    "as_of": "2026-11-06T05:52:45.368872000Z",
+    "available": {
+      "amount": "0.00",
+      "currency": "USD",
+      "minor": 0
+    },
+    "pending": {
+      "amount": "0.00",
+      "currency": "USD",
+      "minor": 0
+    },
+    "source": "ledger_mirror"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "charges": {
+    "next": null,
+    "this_week": {
+      "amount": "0.00",
+      "currency": "USD",
+      "minor": 0
+    },
+    "today": {
+      "amount": "0.00",
+      "currency": "USD",
+      "minor": 0
+    }
+  },
+  "country": null,
+  "created": "2026-11-06T05:52:44.571360000Z",
+  "default_pipe": null,
+  "email": "ap@acme.example",
+  "external_id": null,
+  "id": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+  "livemode": false,
+  "metadata": {},
+  "name": "Acme",
+  "object": "payer",
+  "payment_methods": [
+    {
+      "brand": "visa",
+      "created": "2026-11-06T05:52:44.685001000Z",
+      "exp_month": 12,
+      "exp_year": 2030,
+      "funding": "credit",
+      "id": "pm_01M6QPN9MH89Q13W8RNVN4VJPX",
+      "kind": "card",
+      "last4": "4242",
+      "livemode": false,
+      "mandate": {
+        "accepted_at": "2026-11-06T05:52:44.685001000Z",
+        "text": "I, Acme, authorize Ever Pay, on behalf of the people I pay through it, to charge this card for a series of payments for time worked at the agreed rate multiplied by the seconds worked. Time is billed in blocks of up to one hour (longer for low rates, never more than 4 days): the first block is authorized on my card before it runs and only the time actually worked is captured at the end of each block; the rest of each authorization is released. Charges are made on the payee's own account and appear under the payee's name. I can stop future charges at any time by pausing or closing the flow; time already worked remains payable. A change of card brand needs a new agreement."
+      },
+      "object": "payment_method",
+      "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+      "status": "active",
+      "usable_on": [
+        "pye_01M6QPN9AJYPM2NB7N0K2D89C8"
+      ]
+    }
+  ],
+  "test_clock": null,
+  "tier": 0
+}

@@ -1,0 +1,1619 @@
+[
+  {
+    "name": "worked: at settled_through shows $29.06",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "worked: sixty seconds later shows $31.06",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:15:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "3106666666666",
+    "expected_display_minor": "3106"
+  },
+  {
+    "name": "worked: at stops_at shows $245.36",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T16:02:41.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "24536666666666",
+    "expected_display_minor": "24536"
+  },
+  {
+    "name": "worked: an hour past stops_at stays $245.36",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T17:02:41.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "24536666666666",
+    "expected_display_minor": "24536"
+  },
+  {
+    "name": "worked: a client 5 s slow, skew +5 s, sixty seconds on",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:15:27.000000000Z",
+    "skew_ns": "5000000000",
+    "expected_earned_nano": "3106666666666",
+    "expected_display_minor": "3106"
+  },
+  {
+    "name": "worked: client clock before settled_through adds nothing",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:14:02.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "worked: one nanosecond before the next cent",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:14:32.100000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906999999999",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "worked: paused shows the settled amount only",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:24:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "worked: closed never ticks",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "closed",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:24:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "worked: no stops_at, ten hours on",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-11-01T00:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "122906666666666",
+    "expected_display_minor": "122906"
+  },
+  {
+    "name": "$45/h is 5/4 nanominor per ns: one ns adds one nanominor",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "0.00",
+      "residue_nano": "0",
+      "rate": {
+        "num": "5",
+        "den": "4"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:14:32.000000001Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "1",
+    "expected_display_minor": "0"
+  },
+  {
+    "name": "residue 999 999 999 rolls into the next cent after one more nanominor",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "10.00",
+      "residue_nano": "999999999",
+      "rate": {
+        "num": "1",
+        "den": "1"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:14:32.000000001Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "1001000000000",
+    "expected_display_minor": "1001"
+  },
+  {
+    "name": "JPY has no minor digits",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "1200",
+      "residue_nano": "5",
+      "rate": {
+        "num": "1",
+        "den": "36"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T15:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "1300000000005",
+    "expected_display_minor": "1300"
+  },
+  {
+    "name": "KWD has three minor digits",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "12.345",
+      "residue_nano": "0",
+      "rate": {
+        "num": "7",
+        "den": "9"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T14:16:02.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "12415000000000",
+    "expected_display_minor": "12415"
+  },
+  {
+    "name": "a large flow: $10 000 per second for 30 days",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "9999999.99",
+      "residue_nano": "1",
+      "rate": {
+        "num": "1000000",
+        "den": "1"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": null,
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-11-30T14:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2592999999999000000001",
+    "expected_display_minor": "2592999999999"
+  },
+  {
+    "name": "stops_at equal to settled_through: nothing to add",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "10",
+        "den": "3"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T14:14:32.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T15:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "zero rate never moves",
+    "sync": {
+      "flow": "flow_01JBZWORKEDEXAMPLE0000000",
+      "settled": "29.06",
+      "residue_nano": "666666666",
+      "rate": {
+        "num": "0",
+        "den": "1"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-10-31T14:14:32.000000000Z",
+      "stops_at": "2026-10-31T16:02:41.000000000Z",
+      "server_now": "2026-10-31T14:14:32.004000000Z"
+    },
+    "client_now": "2026-10-31T15:14:32.000000000Z",
+    "skew_ns": "0",
+    "expected_earned_nano": "2906666666666",
+    "expected_display_minor": "2906"
+  },
+  {
+    "name": "random 0 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000000",
+      "settled": "57961.09",
+      "residue_nano": "5131421",
+      "rate": {
+        "num": "38297",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T20:01:38.961798913Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T20:02:00.961798913Z"
+    },
+    "client_now": "2026-11-02T20:31:05.238802752Z",
+    "skew_ns": "-4592495037",
+    "expected_earned_nano": "6733977902807418",
+    "expected_display_minor": "6733977"
+  },
+  {
+    "name": "random 1 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000001",
+      "settled": "51454.56",
+      "residue_nano": "862061532",
+      "rate": {
+        "num": "33281",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T10:39:50.161874206Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T10:41:18.161874206Z"
+    },
+    "client_now": "2026-11-04T00:50:09.604171547Z",
+    "skew_ns": "1748685371",
+    "expected_earned_nano": "7214621600143653",
+    "expected_display_minor": "7214621"
+  },
+  {
+    "name": "random 2 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000002",
+      "settled": "16787.51",
+      "residue_nano": "146689643",
+      "rate": {
+        "num": "7021",
+        "den": "900"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T15:08:19.594743005Z",
+      "stops_at": "2026-11-02T19:38:53.229693548Z",
+      "server_now": "2026-11-01T15:08:23.594743005Z"
+    },
+    "client_now": "2026-11-04T00:09:26.864644091Z",
+    "skew_ns": "-4489563748",
+    "expected_earned_nano": "2479407536676045",
+    "expected_display_minor": "2479407"
+  },
+  {
+    "name": "random 3 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000003",
+      "settled": "63083.37",
+      "residue_nano": "190761094",
+      "rate": {
+        "num": "251",
+        "den": "360"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T21:06:45.253103743Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T21:08:15.253103743Z"
+    },
+    "client_now": "2026-11-03T01:49:13.679529152Z",
+    "skew_ns": "-3502588629",
+    "expected_earned_nano": "6380391568213960",
+    "expected_display_minor": "6380391"
+  },
+  {
+    "name": "random 4 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000004",
+      "settled": "61967.66",
+      "residue_nano": "347466116",
+      "rate": {
+        "num": "4651",
+        "den": "360"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T22:12:57.429211005Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T22:13:06.429211005Z"
+    },
+    "client_now": "2026-11-04T06:05:05.820509514Z",
+    "skew_ns": "-807874268",
+    "expected_earned_nano": "8795222987760962",
+    "expected_display_minor": "8795222"
+  },
+  {
+    "name": "random 5 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000005",
+      "settled": "2439.813",
+      "residue_nano": "546433441",
+      "rate": {
+        "num": "4049",
+        "den": "1200"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T11:27:27.030358100Z",
+      "stops_at": "2026-11-01T13:08:14.360176513Z",
+      "server_now": "2026-11-01T11:29:22.030358100Z"
+    },
+    "client_now": "2026-11-01T14:49:01.689994926Z",
+    "skew_ns": "591605331",
+    "expected_earned_nano": "2460218245129069",
+    "expected_display_minor": "2460218"
+  },
+  {
+    "name": "random 6 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000006",
+      "settled": "13371.38",
+      "residue_nano": "769681330",
+      "rate": {
+        "num": "15451",
+        "den": "1200"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T10:37:47.895017202Z",
+      "stops_at": "2026-11-01T16:28:31.528708774Z",
+      "server_now": "2026-11-01T10:39:44.895017202Z"
+    },
+    "client_now": "2026-11-01T13:33:09.711862988Z",
+    "skew_ns": "-3387343719",
+    "expected_earned_nano": "1472572314878361",
+    "expected_display_minor": "1472572"
+  },
+  {
+    "name": "random 7 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000007",
+      "settled": "82008.39",
+      "residue_nano": "160461211",
+      "rate": {
+        "num": "10297",
+        "den": "1200"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T05:37:12.268810458Z",
+      "stops_at": "2026-11-04T21:24:54.201593348Z",
+      "server_now": "2026-11-01T05:37:34.268810458Z"
+    },
+    "client_now": "2026-11-03T01:31:03.235201903Z",
+    "skew_ns": "-1469847216",
+    "expected_earned_nano": "8200839160461211",
+    "expected_display_minor": "8200839"
+  },
+  {
+    "name": "random 8 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000008",
+      "settled": "30884.37",
+      "residue_nano": "722187357",
+      "rate": {
+        "num": "1677",
+        "den": "200"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T22:13:07.317586737Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T22:13:22.317586737Z"
+    },
+    "client_now": "2026-11-02T15:21:04.239529173Z",
+    "skew_ns": "575324390",
+    "expected_earned_nano": "3605603536769693",
+    "expected_display_minor": "3605603"
+  },
+  {
+    "name": "random 9 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000009",
+      "settled": "30460.99",
+      "residue_nano": "886347158",
+      "rate": {
+        "num": "12197",
+        "den": "1200"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T02:49:15.874042494Z",
+      "stops_at": "2026-11-01T16:08:56.294934686Z",
+      "server_now": "2026-11-01T02:49:49.874042494Z"
+    },
+    "client_now": "2026-11-02T05:28:36.715826879Z",
+    "skew_ns": "-3238987453",
+    "expected_earned_nano": "3533780881032212",
+    "expected_display_minor": "3533780"
+  },
+  {
+    "name": "random 10 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000010",
+      "settled": "44975.02",
+      "residue_nano": "593627009",
+      "rate": {
+        "num": "158",
+        "den": "75"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T08:26:53.232999279Z",
+      "stops_at": "2026-11-04T22:25:01.797740475Z",
+      "server_now": "2026-11-01T08:27:27.232999279Z"
+    },
+    "client_now": "2026-11-03T03:25:57.515369877Z",
+    "skew_ns": "1975073760",
+    "expected_earned_nano": "4823501375976456",
+    "expected_display_minor": "4823501"
+  },
+  {
+    "name": "random 11 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000011",
+      "settled": "94073.68",
+      "residue_nano": "96772663",
+      "rate": {
+        "num": "5801",
+        "den": "600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T14:34:13.850124352Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T14:36:04.850124352Z"
+    },
+    "client_now": "2026-11-03T13:46:32.918816558Z",
+    "skew_ns": "-653727174",
+    "expected_earned_nano": "11050389338792914",
+    "expected_display_minor": "11050389"
+  },
+  {
+    "name": "random 12 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000012",
+      "settled": "77674.92",
+      "residue_nano": "835681057",
+      "rate": {
+        "num": "809",
+        "den": "360"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T19:38:51.561248593Z",
+      "stops_at": "2026-11-01T22:24:06.418579304Z",
+      "server_now": "2026-11-01T19:39:40.561248593Z"
+    },
+    "client_now": "2026-11-02T01:09:21.275910016Z",
+    "skew_ns": "-3365851080",
+    "expected_earned_nano": "7789773723404793",
+    "expected_display_minor": "7789773"
+  },
+  {
+    "name": "random 13 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000013",
+      "settled": "54237.18",
+      "residue_nano": "433738377",
+      "rate": {
+        "num": "49291",
+        "den": "3600"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T17:33:06.584564648Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T17:34:28.584564648Z"
+    },
+    "client_now": "2026-11-02T08:12:18.097050320Z",
+    "skew_ns": "-3044298629",
+    "expected_earned_nano": "6145947529684914",
+    "expected_display_minor": "6145947"
+  },
+  {
+    "name": "random 14 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000014",
+      "settled": "1204.724",
+      "residue_nano": "402451490",
+      "rate": {
+        "num": "44777",
+        "den": "3600"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T17:31:39.837307145Z",
+      "stops_at": "2026-11-02T20:09:36.357227820Z",
+      "server_now": "2026-11-01T17:32:43.837307145Z"
+    },
+    "client_now": "2026-11-03T22:47:32.877148495Z",
+    "skew_ns": "-3722026977",
+    "expected_earned_nano": "2397241883698174",
+    "expected_display_minor": "2397241"
+  },
+  {
+    "name": "random 15 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000015",
+      "settled": "93132.06",
+      "residue_nano": "542839053",
+      "rate": {
+        "num": "24229",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T02:56:24.157390530Z",
+      "stops_at": "2026-11-02T10:39:56.159799678Z",
+      "server_now": "2026-11-01T02:57:15.157390530Z"
+    },
+    "client_now": "2026-11-01T18:48:10.158595104Z",
+    "skew_ns": "-2502300886",
+    "expected_earned_nano": "9697528952543902",
+    "expected_display_minor": "9697528"
+  },
+  {
+    "name": "random 16 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000016",
+      "settled": "62692.96",
+      "residue_nano": "436535859",
+      "rate": {
+        "num": "34603",
+        "den": "3600"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T09:47:51.315907494Z",
+      "stops_at": "2026-11-02T08:27:46.259766936Z",
+      "server_now": "2026-11-01T09:48:14.315907494Z"
+    },
+    "client_now": "2026-11-03T07:07:41.203626378Z",
+    "skew_ns": "4202091884",
+    "expected_earned_nano": "7053582503860378",
+    "expected_display_minor": "7053582"
+  },
+  {
+    "name": "random 17 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000017",
+      "settled": "4577.874",
+      "residue_nano": "106774198",
+      "rate": {
+        "num": "12011",
+        "den": "1800"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T22:28:48.217368214Z",
+      "stops_at": "2026-11-02T02:45:23.514386638Z",
+      "server_now": "2026-11-01T22:29:35.217368214Z"
+    },
+    "client_now": "2026-11-02T07:01:58.811405063Z",
+    "skew_ns": "-2178252144",
+    "expected_earned_nano": "4680603502601026",
+    "expected_display_minor": "4680603"
+  },
+  {
+    "name": "random 18 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000018",
+      "settled": "458.83",
+      "residue_nano": "790699077",
+      "rate": {
+        "num": "3893",
+        "den": "360"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T13:02:21.899161235Z",
+      "stops_at": "2026-11-02T22:43:21.628714119Z",
+      "server_now": "2026-11-01T13:02:49.899161235Z"
+    },
+    "client_now": "2026-11-04T08:24:21.358267003Z",
+    "skew_ns": "1596602995",
+    "expected_earned_nano": "1357173032780680",
+    "expected_display_minor": "1357173"
+  },
+  {
+    "name": "random 19 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000019",
+      "settled": "2988.62",
+      "residue_nano": "6409975",
+      "rate": {
+        "num": "9853",
+        "den": "900"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T23:58:20.954079828Z",
+      "stops_at": null,
+      "server_now": "2026-11-02T00:00:14.954079828Z"
+    },
+    "client_now": "2026-11-03T20:10:58.485519354Z",
+    "skew_ns": "2976644244",
+    "expected_earned_nano": "2041315879909292",
+    "expected_display_minor": "2041315"
+  },
+  {
+    "name": "random 20 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000020",
+      "settled": "38010.48",
+      "residue_nano": "193867819",
+      "rate": {
+        "num": "9053",
+        "den": "900"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T06:29:25.360378520Z",
+      "stops_at": "2026-11-01T06:54:15.000749232Z",
+      "server_now": "2026-11-01T06:29:50.360378520Z"
+    },
+    "client_now": "2026-11-01T07:19:04.641119944Z",
+    "skew_ns": "-2053679107",
+    "expected_earned_nano": "3816032320841214",
+    "expected_display_minor": "3816032"
+  },
+  {
+    "name": "random 21 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000021",
+      "settled": "28877.41",
+      "residue_nano": "673359629",
+      "rate": {
+        "num": "2603",
+        "den": "240"
+      },
+      "currency": "EUR",
+      "state": "paused",
+      "settled_through": "2026-11-01T14:43:38.880434498Z",
+      "stops_at": "2026-11-01T21:50:50.094314694Z",
+      "server_now": "2026-11-01T14:45:00.880434498Z"
+    },
+    "client_now": "2026-11-02T04:58:01.308194891Z",
+    "skew_ns": "-3721817981",
+    "expected_earned_nano": "2887741673359629",
+    "expected_display_minor": "2887741"
+  },
+  {
+    "name": "random 22 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000022",
+      "settled": "9676661",
+      "residue_nano": "531998489",
+      "rate": {
+        "num": "3191",
+        "den": "240"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-11-01T11:16:06.171159791Z",
+      "stops_at": "2026-11-03T21:53:04.239669691Z",
+      "server_now": "2026-11-01T11:16:14.171159791Z"
+    },
+    "client_now": "2026-11-02T16:34:35.205414741Z",
+    "skew_ns": "-3803686826",
+    "expected_earned_nano": "11079441493427171",
+    "expected_display_minor": "11079441"
+  },
+  {
+    "name": "random 23 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000023",
+      "settled": "61457.49",
+      "residue_nano": "6586694",
+      "rate": {
+        "num": "6247",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T04:19:01.207862864Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T04:19:18.207862864Z"
+    },
+    "client_now": "2026-11-03T11:17:18.219002208Z",
+    "skew_ns": "930098122",
+    "expected_earned_nano": "6145749006586694",
+    "expected_display_minor": "6145749"
+  },
+  {
+    "name": "random 24 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000024",
+      "settled": "39039.73",
+      "residue_nano": "11115079",
+      "rate": {
+        "num": "7387",
+        "den": "1800"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T15:48:11.648446789Z",
+      "stops_at": "2026-11-03T01:12:53.079237017Z",
+      "server_now": "2026-11-01T15:49:53.648446789Z"
+    },
+    "client_now": "2026-11-02T08:30:32.363841903Z",
+    "skew_ns": "1712056298",
+    "expected_earned_nano": "3903973011115079",
+    "expected_display_minor": "3903973"
+  },
+  {
+    "name": "random 25 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000025",
+      "settled": "1291.93",
+      "residue_nano": "256507953",
+      "rate": {
+        "num": "3671",
+        "den": "360"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T21:14:46.929589160Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T21:14:52.929589160Z"
+    },
+    "client_now": "2026-11-02T04:06:32.377584996Z",
+    "skew_ns": "3472685066",
+    "expected_earned_nano": "381155611562373",
+    "expected_display_minor": "381155"
+  },
+  {
+    "name": "random 26 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000026",
+      "settled": "65254.20",
+      "residue_nano": "504624306",
+      "rate": {
+        "num": "4823",
+        "den": "600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T01:50:00.832682179Z",
+      "stops_at": "2026-11-01T20:03:26.794585162Z",
+      "server_now": "2026-11-01T01:51:43.832682179Z"
+    },
+    "client_now": "2026-11-02T14:16:52.756488145Z",
+    "skew_ns": "3251408122",
+    "expected_earned_nano": "7052783095054451",
+    "expected_display_minor": "7052783"
+  },
+  {
+    "name": "random 27 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000027",
+      "settled": "1605.060",
+      "residue_nano": "209782474",
+      "rate": {
+        "num": "24847",
+        "den": "1800"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T09:33:31.340620804Z",
+      "stops_at": "2026-11-04T15:49:18.846631692Z",
+      "server_now": "2026-11-01T09:35:26.340620804Z"
+    },
+    "client_now": "2026-11-03T00:41:25.093626248Z",
+    "skew_ns": "-2422362511",
+    "expected_earned_nano": "3549632405607449",
+    "expected_display_minor": "3549632"
+  },
+  {
+    "name": "random 28 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000028",
+      "settled": "13657.33",
+      "residue_nano": "93218422",
+      "rate": {
+        "num": "32641",
+        "den": "3600"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T07:51:56.186212491Z",
+      "stops_at": "2026-11-01T17:21:28.856037217Z",
+      "server_now": "2026-11-01T07:52:35.186212491Z"
+    },
+    "client_now": "2026-11-02T02:51:01.525861943Z",
+    "skew_ns": "358313161",
+    "expected_earned_nano": "1675574792037555",
+    "expected_display_minor": "1675574"
+  },
+  {
+    "name": "random 29 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000029",
+      "settled": "71011.99",
+      "residue_nano": "586294841",
+      "rate": {
+        "num": "40379",
+        "den": "3600"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T12:45:57.995007399Z",
+      "stops_at": "2026-11-02T17:26:14.177711033Z",
+      "server_now": "2026-11-01T12:47:42.995007399Z"
+    },
+    "client_now": "2026-11-03T22:06:30.360414668Z",
+    "skew_ns": "3686802953",
+    "expected_earned_nano": "8258912431125406",
+    "expected_display_minor": "8258912"
+  },
+  {
+    "name": "random 30 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000030",
+      "settled": "27063.20",
+      "residue_nano": "318789554",
+      "rate": {
+        "num": "2153",
+        "den": "900"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T12:57:46.681960009Z",
+      "stops_at": "2026-11-04T11:26:44.131251845Z",
+      "server_now": "2026-11-01T12:57:55.681960009Z"
+    },
+    "client_now": "2026-11-03T00:12:15.406605927Z",
+    "skew_ns": "4309493375",
+    "expected_earned_nano": "3009828810458329",
+    "expected_display_minor": "3009828"
+  },
+  {
+    "name": "random 31 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000031",
+      "settled": "87438.32",
+      "residue_nano": "197285158",
+      "rate": {
+        "num": "23747",
+        "den": "1800"
+      },
+      "currency": "EUR",
+      "state": "paused",
+      "settled_through": "2026-11-01T19:53:23.738775407Z",
+      "stops_at": "2026-11-03T07:09:07.847509875Z",
+      "server_now": "2026-11-01T19:55:10.738775407Z"
+    },
+    "client_now": "2026-11-04T18:24:51.956244343Z",
+    "skew_ns": "-864775600",
+    "expected_earned_nano": "8743832197285158",
+    "expected_display_minor": "8743832"
+  },
+  {
+    "name": "random 32 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000032",
+      "settled": "3847.096",
+      "residue_nano": "930011453",
+      "rate": {
+        "num": "4397",
+        "den": "1200"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T20:56:06.967030556Z",
+      "stops_at": "2026-11-03T03:56:58.223795085Z",
+      "server_now": "2026-11-01T20:56:30.967030556Z"
+    },
+    "client_now": "2026-11-04T10:57:49.480559614Z",
+    "skew_ns": "-4398505367",
+    "expected_earned_nano": "4256205743339481",
+    "expected_display_minor": "4256205"
+  },
+  {
+    "name": "random 33 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000033",
+      "settled": "49434.75",
+      "residue_nano": "701739484",
+      "rate": {
+        "num": "5737",
+        "den": "1800"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T18:05:06.916141471Z",
+      "stops_at": "2026-11-03T04:37:13.809111988Z",
+      "server_now": "2026-11-01T18:05:30.916141471Z"
+    },
+    "client_now": "2026-11-04T15:09:20.702082505Z",
+    "skew_ns": "-192481769",
+    "expected_earned_nano": "5339733137834959",
+    "expected_display_minor": "5339733"
+  },
+  {
+    "name": "random 34 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000034",
+      "settled": "927953",
+      "residue_nano": "625075308",
+      "rate": {
+        "num": "22373",
+        "den": "3600"
+      },
+      "currency": "JPY",
+      "state": "paused",
+      "settled_through": "2026-11-01T16:08:10.239437327Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T16:09:11.239437327Z"
+    },
+    "client_now": "2026-11-03T06:44:01.593916730Z",
+    "skew_ns": "4394744466",
+    "expected_earned_nano": "927953625075308",
+    "expected_display_minor": "927953"
+  },
+  {
+    "name": "random 35 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000035",
+      "settled": "1008.807",
+      "residue_nano": "112669399",
+      "rate": {
+        "num": "7109",
+        "den": "720"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T13:14:13.691105691Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T13:16:06.691105691Z"
+    },
+    "client_now": "2026-11-02T05:42:10.694159382Z",
+    "skew_ns": "1017427584",
+    "expected_earned_nano": "1594095234337987",
+    "expected_display_minor": "1594095"
+  },
+  {
+    "name": "random 36 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000036",
+      "settled": "8775.008",
+      "residue_nano": "706193634",
+      "rate": {
+        "num": "5257",
+        "den": "1800"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T10:42:41.492898850Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T10:43:23.492898850Z"
+    },
+    "client_now": "2026-11-03T11:28:19.322801693Z",
+    "skew_ns": "-4108334245",
+    "expected_earned_nano": "9287664691908144",
+    "expected_display_minor": "9287664"
+  },
+  {
+    "name": "random 37 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000037",
+      "settled": "46090.65",
+      "residue_nano": "915664414",
+      "rate": {
+        "num": "21139",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T06:14:54.234128610Z",
+      "stops_at": "2026-11-01T09:07:14.504395155Z",
+      "server_now": "2026-11-01T06:16:04.234128610Z"
+    },
+    "client_now": "2026-11-01T11:59:34.774661701Z",
+    "skew_ns": "-501580290",
+    "expected_earned_nano": "4669783408210106",
+    "expected_display_minor": "4669783"
+  },
+  {
+    "name": "random 38 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000038",
+      "settled": "66253.89",
+      "residue_nano": "351827208",
+      "rate": {
+        "num": "42551",
+        "den": "3600"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T23:22:54.740051377Z",
+      "stops_at": "2026-11-02T17:10:46.594174486Z",
+      "server_now": "2026-11-01T23:23:35.740051377Z"
+    },
+    "client_now": "2026-11-03T10:58:38.448297596Z",
+    "skew_ns": "-1670070207",
+    "expected_earned_nano": "7382700869825099",
+    "expected_display_minor": "7382700"
+  },
+  {
+    "name": "random 39 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000039",
+      "settled": "67806.01",
+      "residue_nano": "533479053",
+      "rate": {
+        "num": "10217",
+        "den": "900"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T21:03:45.994958856Z",
+      "stops_at": "2026-11-01T23:09:47.094703834Z",
+      "server_now": "2026-11-01T21:05:15.994958856Z"
+    },
+    "client_now": "2026-11-01T22:06:46.544831345Z",
+    "skew_ns": "-709951232",
+    "expected_earned_nano": "6823511116229589",
+    "expected_display_minor": "6823511"
+  },
+  {
+    "name": "random 40 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000040",
+      "settled": "94132.39",
+      "residue_nano": "864882081",
+      "rate": {
+        "num": "3397",
+        "den": "450"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T01:45:58.973799103Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T01:47:55.973799103Z"
+    },
+    "client_now": "2026-11-02T09:33:58.244828148Z",
+    "skew_ns": "-4875358763",
+    "expected_earned_nano": "9413239864882081",
+    "expected_display_minor": "9413239"
+  },
+  {
+    "name": "random 41 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000041",
+      "settled": "602102",
+      "residue_nano": "817524350",
+      "rate": {
+        "num": "4003",
+        "den": "360"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-11-01T02:50:53.140472092Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T02:51:54.140472092Z"
+    },
+    "client_now": "2026-11-02T18:22:14.500396251Z",
+    "skew_ns": "-2119958383",
+    "expected_earned_nano": "2184168921921575",
+    "expected_display_minor": "2184168"
+  },
+  {
+    "name": "random 42 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000042",
+      "settled": "6437.87",
+      "residue_nano": "51665406",
+      "rate": {
+        "num": "5221",
+        "den": "900"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T00:16:27.081805382Z",
+      "stops_at": "2026-11-01T19:48:59.711910253Z",
+      "server_now": "2026-11-01T00:18:10.081805382Z"
+    },
+    "client_now": "2026-11-02T15:21:32.342015125Z",
+    "skew_ns": "1860223717",
+    "expected_earned_nano": "1051910475862663",
+    "expected_display_minor": "1051910"
+  },
+  {
+    "name": "random 43 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000043",
+      "settled": "38538.01",
+      "residue_nano": "486004311",
+      "rate": {
+        "num": "8407",
+        "den": "720"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T21:12:48.724175230Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T21:13:38.724175230Z"
+    },
+    "client_now": "2026-11-04T11:28:45.031238567Z",
+    "skew_ns": "-1547441199",
+    "expected_earned_nano": "3853801486004311",
+    "expected_display_minor": "3853801"
+  },
+  {
+    "name": "random 44 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000044",
+      "settled": "45209.87",
+      "residue_nano": "324321583",
+      "rate": {
+        "num": "247",
+        "den": "40"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T07:16:41.476354628Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T07:17:28.476354628Z"
+    },
+    "client_now": "2026-11-02T23:54:38.124915220Z",
+    "skew_ns": "-151845573",
+    "expected_earned_nano": "5424244691536825",
+    "expected_display_minor": "5424244"
+  },
+  {
+    "name": "random 45 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000045",
+      "settled": "18279.23",
+      "residue_nano": "280474331",
+      "rate": {
+        "num": "2093",
+        "den": "360"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T19:17:56.626013151Z",
+      "stops_at": "2026-11-02T10:21:49.770372942Z",
+      "server_now": "2026-11-01T19:18:12.626013151Z"
+    },
+    "client_now": "2026-11-03T01:25:42.914732733Z",
+    "skew_ns": "-4859579150",
+    "expected_earned_nano": "2143228755877227",
+    "expected_display_minor": "2143228"
+  },
+  {
+    "name": "random 46 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000046",
+      "settled": "82668.90",
+      "residue_nano": "262231085",
+      "rate": {
+        "num": "4819",
+        "den": "720"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T20:31:53.332768816Z",
+      "stops_at": "2026-11-06T04:14:12.897006818Z",
+      "server_now": "2026-11-01T20:32:53.332768816Z"
+    },
+    "client_now": "2026-11-04T00:23:03.114887817Z",
+    "skew_ns": "2456872086",
+    "expected_earned_nano": "9516297928478374",
+    "expected_display_minor": "9516297"
+  },
+  {
+    "name": "random 47 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000047",
+      "settled": "655.773",
+      "residue_nano": "626209032",
+      "rate": {
+        "num": "10843",
+        "den": "1200"
+      },
+      "currency": "KWD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T05:02:43.780806925Z",
+      "stops_at": "2026-11-01T22:25:37.278795745Z",
+      "server_now": "2026-11-01T05:03:25.780806925Z"
+    },
+    "client_now": "2026-11-01T13:44:10.529801335Z",
+    "skew_ns": "-4217674460",
+    "expected_earned_nano": "938437365460880",
+    "expected_display_minor": "938437"
+  },
+  {
+    "name": "random 48 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000048",
+      "settled": "26936.86",
+      "residue_nano": "945320614",
+      "rate": {
+        "num": "16559",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T02:41:54.439418027Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T02:43:43.439418027Z"
+    },
+    "client_now": "2026-11-02T03:37:54.566210261Z",
+    "skew_ns": "-4229528339",
+    "expected_earned_nano": "3106539140540846",
+    "expected_display_minor": "3106539"
+  },
+  {
+    "name": "random 49 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000049",
+      "settled": "3116112",
+      "residue_nano": "407478365",
+      "rate": {
+        "num": "1259",
+        "den": "3600"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-11-01T11:56:45.663399572Z",
+      "stops_at": "2026-11-03T19:28:24.118806888Z",
+      "server_now": "2026-11-01T11:58:18.663399572Z"
+    },
+    "client_now": "2026-11-02T15:42:34.891103230Z",
+    "skew_ns": "-1192334299",
+    "expected_earned_nano": "3151066456514482",
+    "expected_display_minor": "3151066"
+  },
+  {
+    "name": "random 50 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000050",
+      "settled": "82891.34",
+      "residue_nano": "296549471",
+      "rate": {
+        "num": "4933",
+        "den": "900"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T06:45:22.662636759Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T06:45:59.662636759Z"
+    },
+    "client_now": "2026-11-02T15:02:50.221668195Z",
+    "skew_ns": "1830494389",
+    "expected_earned_nano": "8926310117139354",
+    "expected_display_minor": "8926310"
+  },
+  {
+    "name": "random 51 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000051",
+      "settled": "71913.60",
+      "residue_nano": "584519438",
+      "rate": {
+        "num": "3181",
+        "den": "360"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T21:10:25.834670749Z",
+      "stops_at": "2026-11-05T06:45:05.511868595Z",
+      "server_now": "2026-11-01T21:12:09.834670749Z"
+    },
+    "client_now": "2026-11-03T13:57:45.673269672Z",
+    "skew_ns": "1666614837",
+    "expected_earned_nano": "8488868440311022",
+    "expected_display_minor": "8488868"
+  },
+  {
+    "name": "random 52 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000052",
+      "settled": "36922.83",
+      "residue_nano": "308313971",
+      "rate": {
+        "num": "45101",
+        "den": "3600"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T15:26:50.085461211Z",
+      "stops_at": "2026-11-02T19:51:16.506255786Z",
+      "server_now": "2026-11-01T15:28:24.085461211Z"
+    },
+    "client_now": "2026-11-04T00:15:42.927050361Z",
+    "skew_ns": "-2964194480",
+    "expected_earned_nano": "4973482709496228",
+    "expected_display_minor": "4973482"
+  },
+  {
+    "name": "random 53 (KWD, 10^3)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000053",
+      "settled": "3905.333",
+      "residue_nano": "151002153",
+      "rate": {
+        "num": "383",
+        "den": "60"
+      },
+      "currency": "KWD",
+      "state": "paused",
+      "settled_through": "2026-11-01T12:02:16.907323176Z",
+      "stops_at": "2026-11-03T17:43:04.975838820Z",
+      "server_now": "2026-11-01T12:03:32.907323176Z"
+    },
+    "client_now": "2026-11-02T14:52:40.941580998Z",
+    "skew_ns": "2753590308",
+    "expected_earned_nano": "3905333151002153",
+    "expected_display_minor": "3905333"
+  },
+  {
+    "name": "random 54 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000054",
+      "settled": "38271.32",
+      "residue_nano": "884703014",
+      "rate": {
+        "num": "1849",
+        "den": "144"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T19:14:00.485414435Z",
+      "stops_at": "2026-11-01T19:56:56.948393237Z",
+      "server_now": "2026-11-01T19:14:47.485414435Z"
+    },
+    "client_now": "2026-11-01T20:39:53.411372039Z",
+    "skew_ns": "3731638232",
+    "expected_earned_nano": "3860215385034992",
+    "expected_display_minor": "3860215"
+  },
+  {
+    "name": "random 55 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000055",
+      "settled": "5058831",
+      "residue_nano": "942881349",
+      "rate": {
+        "num": "577",
+        "den": "200"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-11-01T10:49:35.350703292Z",
+      "stops_at": "2026-11-02T11:26:16.042961818Z",
+      "server_now": "2026-11-01T10:50:24.350703292Z"
+    },
+    "client_now": "2026-11-03T12:02:56.735220344Z",
+    "skew_ns": "2774601369",
+    "expected_earned_nano": "5314444940047196",
+    "expected_display_minor": "5314444"
+  },
+  {
+    "name": "random 56 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000056",
+      "settled": "59361.76",
+      "residue_nano": "527104510",
+      "rate": {
+        "num": "2921",
+        "den": "450"
+      },
+      "currency": "USD",
+      "state": "paused",
+      "settled_through": "2026-11-01T01:39:35.215589553Z",
+      "stops_at": "2026-11-01T07:53:48.807947303Z",
+      "server_now": "2026-11-01T01:40:48.215589553Z"
+    },
+    "client_now": "2026-11-01T14:08:02.400305054Z",
+    "skew_ns": "-2875044938",
+    "expected_earned_nano": "5936176527104510",
+    "expected_display_minor": "5936176"
+  },
+  {
+    "name": "random 57 (USD, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000057",
+      "settled": "97934.60",
+      "residue_nano": "47362717",
+      "rate": {
+        "num": "12601",
+        "den": "1800"
+      },
+      "currency": "USD",
+      "state": "accruing",
+      "settled_through": "2026-11-01T11:00:23.761663855Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T11:01:39.761663855Z"
+    },
+    "client_now": "2026-11-01T11:47:15.934838913Z",
+    "skew_ns": "2137514532",
+    "expected_earned_nano": "9813161785695785",
+    "expected_display_minor": "9813161"
+  },
+  {
+    "name": "random 58 (JPY, 10^0)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000058",
+      "settled": "4421029",
+      "residue_nano": "174951689",
+      "rate": {
+        "num": "443",
+        "den": "1800"
+      },
+      "currency": "JPY",
+      "state": "accruing",
+      "settled_through": "2026-11-01T19:11:39.605997254Z",
+      "stops_at": null,
+      "server_now": "2026-11-01T19:12:56.605997254Z"
+    },
+    "client_now": "2026-11-02T11:04:58.330206486Z",
+    "skew_ns": "4279939008",
+    "expected_earned_nano": "4435107469861505",
+    "expected_display_minor": "4435107"
+  },
+  {
+    "name": "random 59 (EUR, 10^2)",
+    "sync": {
+      "flow": "flow_01JVECTOR00000000000000059",
+      "settled": "89352.86",
+      "residue_nano": "328579334",
+      "rate": {
+        "num": "6361",
+        "den": "720"
+      },
+      "currency": "EUR",
+      "state": "accruing",
+      "settled_through": "2026-11-01T04:33:36.881355599Z",
+      "stops_at": "2026-11-01T05:57:44.959131630Z",
+      "server_now": "2026-11-01T04:34:54.881355599Z"
+    },
+    "client_now": "2026-11-01T07:21:53.036907661Z",
+    "skew_ns": "2059520173",
+    "expected_earned_nano": "8979884693486741",
+    "expected_display_minor": "8979884"
+  }
+]

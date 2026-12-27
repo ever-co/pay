@@ -1,0 +1,108 @@
+{
+  "accrued": {
+    "amount": "0.06",
+    "as_of": "2026-11-06T05:52:47.078011000Z",
+    "currency": "USD"
+  },
+  "cap": {
+    "amount": "120.00",
+    "currency": "USD",
+    "minor": 12000
+  },
+  "charged": {
+    "amount": "0.00",
+    "currency": "USD",
+    "through": null
+  },
+  "closed_at": "2026-11-06T05:52:46.943531000Z",
+  "created": "2026-11-06T05:52:44.802142000Z",
+  "ends_at": "2036-11-03T05:52:44.838633000Z",
+  "fees": {
+    "application": {
+      "currency": "USD",
+      "per_hour": "13.00",
+      "per_second": "0.003611",
+      "rate_exact": {
+        "den": "36",
+        "num": "13"
+      },
+      "to": "acct_platform"
+    },
+    "ever": {
+      "currency": "USD",
+      "per_hour": "0.65",
+      "per_second": "0.000181",
+      "rate_exact": {
+        "den": "720",
+        "num": "13"
+      }
+    },
+    "rail": [
+      {
+        "amount": "4.07",
+        "currency": "USD",
+        "event": "card_block_capture",
+        "note": "the provider's processing fee on one full block or window, at its published prices; the actual fee is reported per charge",
+        "paid_by": "payee"
+      }
+    ],
+    "surcharge": null
+  },
+  "funding": {
+    "cadence": "PT1H",
+    "mode": "reserve",
+    "rail": "fake"
+  },
+  "id": "flow_01M6QPN9STDM0AAW44RQV062X9",
+  "idempotency_key": "fixture-key",
+  "livemode": false,
+  "mandate": null,
+  "metadata": {},
+  "next_charge": null,
+  "object": "flow",
+  "opened_at": "2026-11-06T05:52:44.838633000Z",
+  "paused_reason": null,
+  "payee": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+  "payer": "pyr_01M6QPN9H2XJ0S1HXQFQVSN22J",
+  "pipe": "pipe_01M6QPK89T2RRT2HQ8QKNEAW70",
+  "rate": {
+    "amount": "130.00",
+    "currency": "USD",
+    "per": "hour",
+    "rate_exact": {
+      "den": "18",
+      "num": "65"
+    }
+  },
+  "rate_exact": {
+    "den": "18",
+    "num": "65"
+  },
+  "reference": null,
+  "settled": {
+    "amount": "0.06",
+    "currency": "USD",
+    "through": "2026-11-06T05:52:46.943531000Z"
+  },
+  "starts_at": null,
+  "status": "closed",
+  "sync": {
+    "currency": "USD",
+    "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+    "paused_reason": null,
+    "rate": {
+      "den": "1",
+      "num": "0"
+    },
+    "residue_nano": "524165277",
+    "server_now": "2026-11-06T05:52:47.078011000Z",
+    "settled": "0.06",
+    "settled_through": "2026-11-06T05:52:46.943531000Z",
+    "state": "paused",
+    "stops_at": null
+  },
+  "test_clock": null,
+  "time_source": {
+    "kind": "clock"
+  }
+}

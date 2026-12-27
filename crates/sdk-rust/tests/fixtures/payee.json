@@ -1,0 +1,23 @@
+{
+  "connect": {
+    "account_id": null,
+    "connected_at": null,
+    "dashboard_url": null,
+    "provider": null,
+    "requirements_url": null,
+    "status": "needs_connect"
+  },
+  "country": "US",
+  "created": "2026-11-06T05:52:44.368825000Z",
+  "email": "alice@example.com",
+  "external_id": null,
+  "id": "pye_01M6QPN9AJYPM2NB7N0K2D89C8",
+  "idempotency_key": "fixture-key",
+  "kind": "human",
+  "link": null,
+  "livemode": false,
+  "metadata": {},
+  "name": "Alice",
+  "object": "payee",
+  "standing": "needs_connect"
+}

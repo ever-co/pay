@@ -1,0 +1,19 @@
+{
+  "name": "@ever-pay/example-ever-now-rail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spec 008 FR-081: the contract tests Ever Now's payments-ever-pay plugin must pass, driving the same calls it makes. Runs against the fake rail (or Stripe TEST) with EVER_PAY_URL and EVER_PAY_KEY.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ever-pay/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@ever-pay/example-contractor-timer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A desktop-timer style integration: open a heartbeat flow, keep it alive while the timer runs, tick the earnings locally, close it when the timer stops.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/timer.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ever-pay/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "ever-pay-engine"
+description = "Ever Pay T2: the flow engine — pure math and the Postgres store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+time = { workspace = true }
+ever-pay-core = { workspace = true }
+ever-pay-db = { workspace = true }
+ever-pay-ledger = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+ever-pay-test-utils = { workspace = true }
+proptest = { workspace = true }
+
+[lints]
+workspace = true

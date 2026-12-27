@@ -1,0 +1,16 @@
+{
+  "consecutive_failures": 0,
+  "created": "2026-11-06T05:52:47.860975000Z",
+  "description": null,
+  "enabled_events": [
+    "*"
+  ],
+  "id": "we_01M6QPNCQNVXXDDFG6DQ2WHSW1",
+  "idempotency_key": "fixture-key",
+  "include_snapshot": false,
+  "livemode": false,
+  "object": "webhook_endpoint",
+  "secret": "whsec_REDACTEDREDACTEDREDACTEDREDACTEDREDACTEDAA=",
+  "status": "enabled",
+  "url": "http://127.0.0.1:9/hook"
+}

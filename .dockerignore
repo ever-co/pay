@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+.git
+.claude
+target
+target-*
+**/node_modules
+**/dist
+**/build
+**/.docusaurus
+**/.turbo
+**/.output
+graphify-out
+**/test-results
+**/playwright-report

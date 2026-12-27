@@ -1,0 +1,165 @@
+# =============================================================================
+#  Ever Pay — streaming money for time. Rust workspace.
+#
+#  Layout rule (constitution I — EVERYTHING IS A PLUGIN): the core is the flow engine's arithmetic,
+#  the ledger's guarantees, the plugin host, identity, the event bus and the action layer. Anything a
+#  product decision could still change lives in `crates/plugins/` behind a contract in
+#  `crates/contracts/`.
+#
+#  Tier rule: no crate depends UPWARD; plugins (T4) never depend on each other; same-tier edges among
+#  non-plugin crates are allowed while acyclic. `tools/check-crate-tiers.mjs` turns all three into a
+#  CI failure. Mirrors ever-co/now so that moving between Ever repos costs nothing (doc 03 §2).
+# =============================================================================
+
+[workspace]
+resolver = "3"
+members = [
+  # ── T0: foundation (third-party deps only) ─────────────────────────────────
+  "crates/core",                    # ever-pay-core        Money, Currency, Rate, Accrued, ids, instants, errors, events
+  "crates/test-utils",              # ever-pay-test-utils  deterministic time-and-id provider, builders
+
+  # ── T1: contracts (T0 only) ─────────────────────────────────────────────────
+  "crates/plugin-api",              # ever-pay-plugin-api  Plugin, Registrar, capabilities
+  "crates/contracts/rail",          # ever-pay-rail-api    MerchantPayeeRail, RailEconomics, RailEvent
+  "crates/contracts/policy",        # ever-pay-policy-api  FundingPolicy, RiskGate, RateModel
+  "crates/contracts/pipe",          # ever-pay-pipe-api    Pipe settings, funding shapes, compliance-notes catalogue, flags
+  "crates/contracts/time",          # ever-pay-time-api    TimeSource kinds
+  "crates/contracts/notify",        # ever-pay-notify-api  delivery seam
+
+  # ── T2: primitives — the un-overridable core ───────────────────────────────
+  "crates/db",                      # ever-pay-db          PgPool, migrations, outbox, jobs
+  "crates/ledger",                  # ever-pay-ledger      append-only, zero-sum, hash-chained per shard
+  "crates/engine",                  # ever-pay-engine      engine::math (pure) + engine::pg (store, transitions)
+  "crates/auth",                    # ever-pay-auth        accounts, API keys, scopes
+  "crates/realtime",                # ever-pay-realtime    bounded hub, public projection, SSE
+
+  # ── T3: the plugin host ────────────────────────────────────────────────────
+  "crates/plugin-host",             # ever-pay-plugin-host registry, lifecycle, activation
+
+  # ── T4: plugins — no sibling edges, ever ───────────────────────────────────
+  "crates/plugins/hello",           # the reference plugin, kept forever
+  "crates/plugins/rail-fake",       # the sandbox rail: scripted outcomes
+  "crates/plugins/rail-stripe",     # Tier 1: Standard accounts + direct charges (stripe_direct)
+  "crates/plugins/rail-polar",      # polar_usage (software payees only)
+  "crates/plugins/funding-reserve", # cards: authorize a block, capture what accrued
+  "crates/plugins/funding-charge",  # bank debits: one direct charge per window
+  "crates/plugins/risk-basic",      # velocity caps, the new-pair cap
+  "crates/plugins/rate-models",     # flat, scheduled
+  "crates/plugins/time-heartbeat",  # lease-based flows
+  "crates/plugins/notify-log",      # notifications to the log / outbox (self-host default)
+
+  # ── T5: the action layer and binaries — the composition root lives in server only ──
+  "crates/action",                  # ever-pay-action      the ONE action layer
+  "crates/api",                     # ever-pay-api         axum + utoipa
+  "crates/worker",                  # ever-pay-worker      jobs: blocks, windows, checkpoints, stops, webhooks
+  "crates/server",                  # ever-pay-server      the server binary: serve | migrate | verify-ledger | openapi | dev-key | pipes
+  "crates/sdk-rust",                # ever-pay-client      typed HTTP client for Rust consumers (Ever Now)
+  "crates/mcp",                     # ever-pay-mcp         the MCP server: curated tools over the REST API
+  "crates/cli",                     # ever-pay-cli         the `pay` command (also `ever-pay`): login, listen, trigger, fixtures, clock, pipes, docs
+
+  # ── T6: cross-crate integration tests ──────────────────────────────────────
+  "crates/integration-tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "Apache-2.0"
+repository = "https://github.com/ever-co/pay"
+authors = ["Ever Co. LTD and contributors"]
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+float_arithmetic = "deny"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time", "sync"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+axum = { version = "0.8", features = ["macros", "http2"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "cors", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+async-trait = "0.1"
+time = { version = "0.3", features = ["serde", "macros", "formatting", "parsing"] }
+ulid = { version = "1", features = ["serde", "uuid"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+tracing = "0.1"
+log = "0.4"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "migrate", "time", "uuid", "json"] }
+utoipa = { version = "5", features = ["axum_extras", "time", "uuid"] }
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.9"
+subtle = "2"
+chacha20poly1305 = "0.10"
+url = "2"
+clap = { version = "4", features = ["derive", "env"] }
+proptest = "1"
+
+# ── rail-stripe: the async-stripe RELEASE CANDIDATE, pinned EXACT, as in ever-co/now ──
+# "=" is deliberate: an rc that moves under us is the failure mode; upgrading is its own change
+# with its own Stripe TEST pass. rustls only (one TLS stack). Used ONLY by
+# ever-pay-plugin-rail-stripe; no Stripe type crosses the rail contract (constitution IV).
+async-stripe = { version = "=1.0.0-rc.8", default-features = false, features = ["rustls-tls-webpki-roots", "rustls-ring"] }
+async-stripe-core = { version = "=1.0.0-rc.8", features = ["payment_intent", "refund", "customer", "setup_intent", "balance"] }
+async-stripe-connect = { version = "=1.0.0-rc.8", features = ["account", "login_link"] }
+async-stripe-payment = { version = "=1.0.0-rc.8", features = ["payment_method"] }
+async-stripe-shared = "=1.0.0-rc.8"
+async-stripe-types = "=1.0.0-rc.8"
+
+ever-pay-core = { path = "crates/core" }
+ever-pay-test-utils = { path = "crates/test-utils" }
+ever-pay-plugin-api = { path = "crates/plugin-api" }
+ever-pay-rail-api = { path = "crates/contracts/rail" }
+ever-pay-policy-api = { path = "crates/contracts/policy" }
+ever-pay-pipe-api = { path = "crates/contracts/pipe" }
+ever-pay-time-api = { path = "crates/contracts/time" }
+ever-pay-notify-api = { path = "crates/contracts/notify" }
+ever-pay-db = { path = "crates/db" }
+ever-pay-ledger = { path = "crates/ledger" }
+ever-pay-engine = { path = "crates/engine" }
+ever-pay-auth = { path = "crates/auth" }
+ever-pay-realtime = { path = "crates/realtime" }
+ever-pay-plugin-host = { path = "crates/plugin-host" }
+ever-pay-plugin-hello = { path = "crates/plugins/hello" }
+ever-pay-plugin-rail-fake = { path = "crates/plugins/rail-fake" }
+ever-pay-plugin-rail-stripe = { path = "crates/plugins/rail-stripe" }
+ever-pay-plugin-rail-polar = { path = "crates/plugins/rail-polar" }
+ever-pay-plugin-funding-reserve = { path = "crates/plugins/funding-reserve" }
+ever-pay-plugin-funding-charge = { path = "crates/plugins/funding-charge" }
+ever-pay-plugin-risk-basic = { path = "crates/plugins/risk-basic" }
+ever-pay-plugin-rate-models = { path = "crates/plugins/rate-models" }
+ever-pay-plugin-time-heartbeat = { path = "crates/plugins/time-heartbeat" }
+ever-pay-plugin-notify-log = { path = "crates/plugins/notify-log" }
+ever-pay-action = { path = "crates/action" }
+ever-pay-api = { path = "crates/api" }
+ever-pay-worker = { path = "crates/worker" }
+ever-pay-client = { path = "crates/sdk-rust" }
+ever-pay-mcp = { path = "crates/mcp" }
+
+[profile.release]
+panic = "unwind"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dev]
+debug = 1

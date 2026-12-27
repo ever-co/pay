@@ -1,0 +1,45 @@
+{
+  "name": "@ever-pay/widgets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ever Pay web components: <ever-pay-ticker>, <ever-pay-connect>, <ever-pay-save-method>, <ever-pay-charges>, <ever-pay-statement>.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./ticker.js": "./dist/ticker.js",
+    "./connect.js": "./dist/connect.js",
+    "./save-method.js": "./dist/save-method.js",
+    "./charges.js": "./dist/charges.js",
+    "./statement.js": "./dist/statement.js",
+    "./all.js": "./dist/all.js"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build.mjs && node scripts/budget.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ever-pay/api-client": "workspace:*",
+    "@ever-pay/kit": "workspace:*",
+    "@ever-pay/live": "workspace:*",
+    "solid-element": "^1.9.2",
+    "solid-js": "^1.9.17"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "^0.8.10",
+    "@types/node": "^26.6.5",
+    "happy-dom": "^20.12.0",
+    "typescript": "5.9.3",
+    "vite": "^8.2.2",
+    "vite-plugin-solid": "^2.11.14",
+    "vitest": "^4.1.11"
+  }
+}

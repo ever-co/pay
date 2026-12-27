@@ -1,0 +1,59 @@
+{
+  "name": "@ever-pay/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Ever Pay TypeScript SDK: every MVP route, idempotency keys, RFC 9457 errors, cursor auto-pagination, the live stream, the exact BigInt ticker and webhook verification. Zero runtime dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "everPay": {
+    "apiVersion": "2026-10-31"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./ticker": {
+      "types": "./src/ticker.ts",
+      "default": "./src/ticker.ts"
+    },
+    "./webhooks": {
+      "types": "./src/webhooks.ts",
+      "default": "./src/webhooks.ts"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./ticker": {
+        "types": "./dist/ticker.d.ts",
+        "default": "./dist/ticker.js"
+      },
+      "./webhooks": {
+        "types": "./dist/webhooks.d.ts",
+        "default": "./dist/webhooks.js"
+      }
+    }
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

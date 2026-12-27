@@ -1,0 +1,33 @@
+{
+  "id": "evt_3QpiFailed00001",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793458800,
+  "data": {
+    "object": {
+      "id": "pi_3QpiDeclined0001",
+      "object": "payment_intent",
+      "amount": 12000,
+      "amount_received": 0,
+      "capture_method": "manual",
+      "created": 1793458800,
+      "currency": "usd",
+      "last_payment_error": {
+        "charge": "ch_3QpiDeclined0001",
+        "code": "card_declined",
+        "decline_code": "insufficient_funds",
+        "doc_url": "https://docs.stripe.com/error-codes/card-declined",
+        "message": "Your card has insufficient funds.",
+        "type": "card_error"
+      },
+      "latest_charge": "ch_3QpiDeclined0001",
+      "livemode": false,
+      "status": "requires_payment_method"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": "req_authorize0002", "idempotency_key": "blk:flw_01:2:auth" },
+  "type": "payment_intent.payment_failed"
+}

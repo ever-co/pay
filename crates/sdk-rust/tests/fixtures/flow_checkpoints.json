@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "charge": null,
+      "created": "2026-11-06T05:52:46.937997000Z",
+      "fees": {
+        "application": {
+          "amount": "0.00",
+          "currency": "USD",
+          "minor": 0
+        },
+        "ever": {
+          "amount": "0.01",
+          "currency": "USD",
+          "minor": 1
+        },
+        "surcharge": {
+          "amount": "0.00",
+          "currency": "USD",
+          "minor": 0
+        }
+      },
+      "flow": "flow_01M6QPN9STDM0AAW44RQV062X9",
+      "from": "2026-11-06T05:52:45.192748000Z",
+      "gross": {
+        "amount": "0.06",
+        "currency": "USD",
+        "minor": 6
+      },
+      "id": "chk_01M6QPNBTZ8FRD1ABJV378CQ95",
+      "ledger_entry": "led_01M6QPNBTZ789J9RF7YMR6Q96D",
+      "net": {
+        "amount": "0.05",
+        "currency": "USD",
+        "minor": 5
+      },
+      "object": "checkpoint",
+      "reason": "close",
+      "seq": 1,
+      "through": "2026-11-06T05:52:46.943531000Z"
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null,
+  "object": "list"
+}

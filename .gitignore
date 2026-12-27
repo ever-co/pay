@@ -1,0 +1,66 @@
+/target
+# Per-worktree Cargo target dirs. A shared CARGO_TARGET_DIR across branches is poisoned, so
+# verification runs get their own — 11 GB of build output that must never reach the index.
+# biome.json already excludes the same shape ("!**/target-*").
+# Anchored NOWHERE on purpose: `CARGO_TARGET_DIR=target-verify` run from inside apps/web makes
+# apps/web/target-verify, which a root-anchored `/target-*` does not match — and `git add -A` then
+# spends minutes staging several gigabytes of build output. biome.json already uses `**/target-*`.
+target-*/
+**/node_modules
+dist/
+.turbo/
+.output/
+.vinxi/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+/coverage
+/playwright-report
+/test-results
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Generated from apps/web/src/live/patcher.js by apps/web/tools/build-live.mjs.
+# The SOURCE is tracked; the minified artefact is not — a generated file in git drifts from the
+# thing that generates it, and the build produces it in one command.
+apps/web/public/live.js
+
+# Generated from apps/web/src/live/counters.js by the same build, on the same terms: the /about
+# counter strip ships as its own artefact so a board page never downloads it.
+apps/web/public/counters.js
+
+# Generated from apps/web/src/live/claim-quote.js by apps/web/tools/build-claim-quote.mjs, on the
+# same terms as live.js above: the source is tracked, the minified artefact is not.
+apps/web/public/claim-quote.js
+
+# Generated from apps/web/src/live/checkout.js by apps/web/tools/build-checkout.mjs, on the same
+# terms: the source is tracked, the minified artefact with its own gzip budget is not.
+apps/web/public/checkout.js
+
+# Generated from apps/web/src/live/shell.js by apps/web/tools/build-live.mjs — the shell's theme
+# toggle, drawer and assistant controls. Same terms: source tracked, artefact built.
+apps/web/public/shell.js
+
+# Agent worktrees. Claude Code's isolation tool hard-codes this path and cannot be pointed
+# elsewhere, so the machine-wide rule (worktrees live in E:\Coding\Worktrees) cannot cover it.
+# What the rule CAN insist on is that one never gets committed.
+.claude/worktrees/
+
+# npm/npx's registry cache. `npx tsx` writes here when a tool is run from inside apps/web. Nothing
+# reads it but npm, and npm rebuilds it on demand; it is a machine's scratch, not the project's.
+.cache/
+
+# One exception is NOT expressible here: apps/web/.cache/_update-notifier-last-checked, a
+# 0-byte stamp that is tracked. A `!` negation cannot re-include it (git does not descend into
+# an excluded directory), so it stays in the index, force-added. An ignore rule never untracks a
+# file.
+
+# Generated from apps/web/src/live/share.js by apps/web/tools/build-live.mjs — the share panel's
+# copy button, on seller pages only. Same terms as its siblings: source tracked, artefact built.
+apps/web/public/share.js
+
+# local Graphify build output (never committed)
+graphify-out/

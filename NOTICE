@@ -1,0 +1,18 @@
+Ever Pay
+Copyright 2026 Ever Co. LTD and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed as part of the Ever family of products
+(https://ever.co).
+
+The Spec Kit templates, scripts and agent skills under .specify/ and
+.claude/skills/ come from GitHub's Spec Kit (https://github.com/github/spec-kit),
+Copyright GitHub, Inc., licensed under the MIT License (see .specify/LICENSE).
+
+Third-party components keep their own licences; the dependency licence policy
+is enforced in CI (`cargo deny`, deny.toml).
+
+Ever® and Ever Pay™ are trademarks of Ever Co. LTD. The Apache License does not
+grant permission to use the trade names, trademarks, service marks or product
+names of Ever Co. LTD; see TRADEMARKS.md.

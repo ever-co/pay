@@ -1,0 +1,33 @@
+{
+  "id": "evt_1QaccountUpdated1",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793455200,
+  "data": {
+    "object": {
+      "id": "acct_1PayeeStandard01",
+      "object": "account",
+      "business_type": "individual",
+      "charges_enabled": false,
+      "controller": { "type": "account" },
+      "country": "US",
+      "default_currency": "usd",
+      "details_submitted": true,
+      "email": "ada@example.com",
+      "payouts_enabled": false,
+      "requirements": {
+        "currently_due": ["external_account", "tos_acceptance.date"],
+        "disabled_reason": "requirements.past_due",
+        "eventually_due": ["external_account", "tos_acceptance.date"],
+        "past_due": ["external_account"]
+      },
+      "type": "standard"
+    },
+    "previous_attributes": { "charges_enabled": true }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "account.updated"
+}

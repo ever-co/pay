@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@import "tailwindcss";
+@import "@ever-pay/kit/tokens.css";
+
+/* Tailwind scans this app; the kit's components live in the workspace package. */
+@source "../../../packages/kit/src";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}

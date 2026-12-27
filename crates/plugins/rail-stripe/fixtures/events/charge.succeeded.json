@@ -1,0 +1,35 @@
+{
+  "id": "evt_1QchargeSucceeded1",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793800800,
+  "data": {
+    "object": {
+      "id": "py_3QbankWindow0001",
+      "object": "charge",
+      "amount": 96000,
+      "amount_captured": 96000,
+      "amount_refunded": 0,
+      "application_fee": "fee_1QbankWindow0001",
+      "application_fee_amount": 480,
+      "balance_transaction": "txn_1QbankWindow0001",
+      "captured": true,
+      "created": 1793455200,
+      "currency": "usd",
+      "customer": "cus_PayerOnAccount01",
+      "failure_code": null,
+      "livemode": false,
+      "paid": true,
+      "payment_intent": "pi_3QbankWindow0001",
+      "payment_method": "pm_1QclonedBank0001",
+      "payment_method_details": { "type": "us_bank_account", "us_bank_account": { "bank_name": "STRIPE TEST BANK", "last4": "6789" } },
+      "refunded": false,
+      "status": "succeeded"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "charge.succeeded"
+}

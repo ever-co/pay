@@ -1,0 +1,32 @@
+[package]
+name = "ever-pay-mcp"
+description = "Ever Pay T5: the MCP server — curated tools over the REST API, the caller's key forwarded (spec 007 FR-043)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ever-pay-mcp"
+path = "src/main.rs"
+
+[dependencies]
+ever-pay-client = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+uuid = { workspace = true }
+time = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+
+[lints]
+workspace = true

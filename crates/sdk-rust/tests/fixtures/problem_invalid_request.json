@@ -1,0 +1,8 @@
+{
+  "detail": "required",
+  "param": "payee",
+  "slug": "invalid_request",
+  "status": 422,
+  "title": "invalid request",
+  "type": "https://pay-app.ever.co/errors/invalid_request"
+}

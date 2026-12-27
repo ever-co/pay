@@ -1,0 +1,229 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ever-co/one/develop/specs/021-container-apps/contracts/ever-app.schema.json",
+  "schema_version": 1,
+  "id": "ever-pay",
+  "name": "Ever Pay",
+  "description": "Open-source infrastructure that pays anyone continuously for time: a payer funds a flow to a payee at a rate, money accrues to the second, and each side settles on its own cadence. Stripe is the first rail.",
+  "repo": "ever-co/pay",
+  "license": "Apache-2.0",
+  "modes": ["global"],
+  "images": {
+    "server": "ghcr.io/ever-co/ever-pay-server"
+  },
+  "processes": [
+    {
+      "name": "server",
+      "image": "server",
+      "args": ["serve", "--roles", "api,worker,webhooks,live"],
+      "ports": [
+        {
+          "name": "http",
+          "port": 8790
+        },
+        {
+          "name": "admin",
+          "port": 8791
+        }
+      ],
+      "replicas": {
+        "dev": 1,
+        "stage": 1,
+        "prod": 1
+      },
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "256Mi"
+        },
+        "limits": {
+          "cpu": "1",
+          "memory": "768Mi"
+        }
+      },
+      "env": {
+        "EVER_PAY_BIND": "0.0.0.0:8790",
+        "EVER_PAY_ADMIN_BIND": "0.0.0.0:8791"
+      },
+      "probes": {
+        "port": "http"
+      }
+    }
+  ],
+  "health": {
+    "liveness": "/healthz",
+    "readiness": "/readyz"
+  },
+  "routes": [
+    {
+      "name": "web",
+      "host": {
+        "dev": "pay-app-dev.ever.co",
+        "stage": "pay-app-stage.ever.co",
+        "prod": "pay-app.ever.co"
+      },
+      "process": "server",
+      "port": "http",
+      "path": "/",
+      "public_paths": ["/hooks/stripe", "/hooks/stripe/connect", "/hooks/polar", "/p/"]
+    },
+    {
+      "name": "live",
+      "host": {
+        "dev": "pay-app-dev.ever.co",
+        "stage": "pay-app-stage.ever.co",
+        "prod": "pay-app.ever.co"
+      },
+      "process": "server",
+      "port": "http",
+      "path": "/v1/live",
+      "sse": true
+    },
+    {
+      "name": "web-app",
+      "host": {
+        "dev": "pay-app-dev.ever.co",
+        "stage": "pay-app-stage.ever.co",
+        "prod": "pay-app.ever.co"
+      },
+      "process": "server",
+      "port": "http",
+      "path": "/",
+      "public_paths": ["/hooks/stripe", "/hooks/stripe/connect", "/hooks/polar", "/p/"]
+    },
+    {
+      "name": "live-app",
+      "host": {
+        "dev": "pay-app-dev.ever.co",
+        "stage": "pay-app-stage.ever.co",
+        "prod": "pay-app.ever.co"
+      },
+      "process": "server",
+      "port": "http",
+      "path": "/v1/live",
+      "sse": true
+    },
+    {
+      "name": "admin",
+      "host": {
+        "dev": "pay-admin-dev.ever.co",
+        "stage": "pay-admin-stage.ever.co",
+        "prod": "pay-admin.ever.co"
+      },
+      "process": "server",
+      "port": "admin",
+      "path": "/"
+    },
+    {
+      "name": "mcp",
+      "host": {
+        "prod": "pay-mcp.ever.co"
+      },
+      "process": "server",
+      "port": "http",
+      "path": "/",
+      "planned": true
+    }
+  ],
+  "env": {
+    "all": {
+      "EVER_PAY_OPERATOR_ENTITY": "Ever Co. LTD",
+      "EVER_PAY_HOLDING": "party",
+      "RUST_LOG": "info",
+      "EVER_PAY_MIGRATE": "1",
+      "EVER_PAY_ZERO_FEE_ACCOUNTS": "ever-now",
+      "EVER_PAY_TERMS_URL": "https://ever.co/tos",
+      "EVER_PAY_PRIVACY_URL": "https://ever.co/privacy"
+    },
+    "dev": {
+      "EVER_PAY_PUBLIC_URL": "https://pay-app-dev.ever.co",
+      "EVER_PAY_RAUTHY_CLIENT_ID": "ever-pay-dev",
+      "EVER_PAY_RAIL_DEFAULT": "stripe",
+      "EVER_PAY_DEV_LOGIN": "1",
+      "EVER_PAY_DB_POOL": "3",
+      "EVER_PAY_RAUTHY_ISSUER": "https://auth-stage.ever.co",
+      "EVER_PAY_EVER_ID_ISSUER": "https://auth-stage.ever.co",
+      "EVER_PAY_EVER_ID_CLIENT_ID": "402779997120562562",
+      "EVER_PAY_SIGN_IN_PROVIDERS": "ever_id",
+      "EVER_PAY_WEBHOOK_ALLOW_HOSTS": "ever-now-api.ever-now-dev.svc"
+    },
+    "stage": {
+      "EVER_PAY_PUBLIC_URL": "https://pay-app-stage.ever.co",
+      "EVER_PAY_RAUTHY_CLIENT_ID": "ever-pay-stage",
+      "EVER_PAY_RAIL_DEFAULT": "fake",
+      "EVER_PAY_DB_POOL": "3",
+      "EVER_PAY_RAUTHY_ISSUER": "https://auth-stage.ever.co",
+      "EVER_PAY_EVER_ID_ISSUER": "https://auth-stage.ever.co",
+      "EVER_PAY_EVER_ID_CLIENT_ID": "402779996600534402",
+      "EVER_PAY_SIGN_IN_PROVIDERS": "ever_id",
+      "EVER_PAY_WEBHOOK_ALLOW_HOSTS": "ever-now-api.ever-now-stage.svc"
+    },
+    "prod": {
+      "EVER_PAY_PUBLIC_URL": "https://pay-app.ever.co",
+      "EVER_PAY_RAUTHY_CLIENT_ID": "ever-pay",
+      "EVER_PAY_RAIL_DEFAULT": "fake",
+      "EVER_PAY_DB_POOL": "4",
+      "EVER_PAY_RAUTHY_ISSUER": "https://auth.ever.co",
+      "EVER_PAY_EVER_ID_ISSUER": "https://auth.ever.co",
+      "EVER_PAY_EVER_ID_CLIENT_ID": "402780070336268768",
+      "EVER_PAY_SIGN_IN_PROVIDERS": "ever_id",
+      "EVER_PAY_WEBHOOK_ALLOW_HOSTS": "ever-now-api.ever-now-prod.svc"
+    }
+  },
+  "secrets": {
+    "store": "openbao",
+    "path": {
+      "dev": "github/ever-co/pay/env/develop/secrets",
+      "stage": "github/ever-co/pay/env/stage/secrets",
+      "prod": "github/ever-co/pay/env/main/secrets"
+    },
+    "keys": [
+      "DATABASE_URL",
+      "EVER_PAY_SECRET_KEY",
+      "EVER_PAY_STRIPE_SECRET_KEY",
+      "EVER_PAY_STRIPE_PUBLISHABLE_KEY",
+      "EVER_PAY_STRIPE_CONNECT_CLIENT_ID",
+      "EVER_PAY_STRIPE_WEBHOOK_SECRET",
+      "EVER_PAY_STRIPE_CONNECT_WEBHOOK_SECRET",
+      "EVER_PAY_RAUTHY_CLIENT_SECRET",
+      "EVER_PAY_ADMIN_TOKEN"
+    ]
+  },
+  "database": {
+    "engine": "postgres",
+    "mode": "shared-cluster",
+    "cluster": "pg",
+    "name": {
+      "dev": "ever_pay_dev",
+      "stage": "ever_pay_stage",
+      "prod": "ever_pay_prod"
+    },
+    "pooler": "session"
+  },
+  "identity": {
+    "provider": "rauthy",
+    "issuer": "https://auth.ever.co",
+    "client_id": {
+      "dev": "ever-pay-dev",
+      "stage": "ever-pay-stage",
+      "prod": "ever-pay"
+    },
+    "secret_key": "EVER_PAY_RAUTHY_CLIENT_SECRET",
+    "redirects": [
+      {
+        "route": "web",
+        "path": "/auth/callback/rauthy"
+      },
+      {
+        "route": "admin",
+        "path": "/auth/callback/rauthy"
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Ever Pay",
+    "tagline": "Streaming money for time: pay anyone by the second.",
+    "icon": "wallet",
+    "category": "payments",
+    "status": "soon"
+  }
+}

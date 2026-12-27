@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "template_version": 0,
+    "note": "pay fixtures examples/connect-and-charge/fixtures.json — fake rail"
+  },
+  "fixtures": [
+    {
+      "name": "payee",
+      "path": "/v1/payees",
+      "params": { "name": "Alice", "email": "alice@example.com", "country": "US" }
+    },
+    { "name": "connect", "path": "/v1/payees/${payee:id}/connect/sessions", "params": {} },
+    { "name": "connected", "path": "/v1/sessions/${connect:id}/complete", "params": {} },
+    {
+      "name": "payer",
+      "path": "/v1/payers",
+      "params": { "name": "Acme", "email": "ap@acme.example" }
+    },
+    {
+      "name": "setup",
+      "path": "/v1/payers/${payer:id}/payment_methods/setup_session",
+      "params": { "kind": "card" }
+    },
+    {
+      "name": "saved",
+      "path": "/v1/sessions/${setup:id}/complete",
+      "params": {
+        "card": { "number": "4242424242424242", "exp_month": 12, "exp_year": 2030, "cvc": "123" }
+      }
+    },
+    {
+      "name": "flow",
+      "path": "/v1/flows",
+      "params": {
+        "payer": "${payer:id}",
+        "payee": "${payee:id}",
+        "rate": { "amount": "120.00", "currency": "USD", "per": "hour" },
+        "reference": "fixtures"
+      }
+    },
+    { "name": "read", "method": "get", "path": "/v1/flows/${flow:id}" },
+    { "name": "closed", "path": "/v1/flows/${flow:id}/close", "params": {} }
+  ]
+}

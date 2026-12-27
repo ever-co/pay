@@ -1,0 +1,43 @@
+[package]
+name = "ever-pay-cli"
+default-run = "pay"
+description = "Ever Pay T5: developer commands over the REST API (login, listen, trigger, fixtures, clock, pipes, docs)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# One program (src/lib.rs) under three names: `pay` is what people type, `ever-pay` is the name the
+# `ever` router starts for `ever pay`, and `ever-pay-cli` is the first name, kept for scripts.
+[[bin]]
+name = "pay"
+path = "src/bin/pay.rs"
+
+[[bin]]
+name = "ever-pay"
+path = "src/bin/ever-pay.rs"
+
+[[bin]]
+name = "ever-pay-cli"
+path = "src/bin/ever-pay-cli.rs"
+
+[dependencies]
+ever-pay-client = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+clap = { workspace = true }
+uuid = { workspace = true }
+base64 = { workspace = true }
+time = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }
+
+[lints]
+workspace = true

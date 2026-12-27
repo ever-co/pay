@@ -1,0 +1,25 @@
+{
+  "id": "evt_1QpayoutPaid0001",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1794009600,
+  "data": {
+    "object": {
+      "id": "po_1QpayoutPaid001",
+      "object": "payout",
+      "amount": 11940,
+      "arrival_date": 1794009600,
+      "automatic": true,
+      "currency": "usd",
+      "livemode": false,
+      "method": "standard",
+      "status": "paid",
+      "type": "bank_account"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": null, "idempotency_key": null },
+  "type": "payout.paid"
+}

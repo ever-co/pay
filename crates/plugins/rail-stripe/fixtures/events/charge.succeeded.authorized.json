@@ -1,0 +1,30 @@
+{
+  "id": "evt_1QchargeAuthorized1",
+  "object": "event",
+  "account": "acct_1PayeeStandard01",
+  "api_version": "2026-07-29.dahlia",
+  "created": 1793455201,
+  "data": {
+    "object": {
+      "id": "ch_3QpiBlock0001",
+      "object": "charge",
+      "amount": 12000,
+      "amount_captured": 0,
+      "amount_refunded": 0,
+      "application_fee_amount": null,
+      "balance_transaction": null,
+      "captured": false,
+      "created": 1793455200,
+      "currency": "usd",
+      "livemode": false,
+      "paid": true,
+      "payment_intent": "pi_3QpiBlock0001",
+      "payment_method_details": { "type": "card", "card": { "brand": "visa", "last4": "4242", "capture_before": 1793865600 } },
+      "status": "succeeded"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": { "id": "req_authorize0001", "idempotency_key": "blk:flw_01:1:auth" },
+  "type": "charge.succeeded"
+}
